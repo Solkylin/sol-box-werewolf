@@ -1,0 +1,10 @@
+<view
+  class="game-exit {{confirming ? 'is-busy' : ''}}"
+  role="button"
+  aria-label="{{isEnglish ? 'Abandon this game' : '放弃本局游戏'}}"
+  hover-class="game-exit-hover"
+  bindtap="confirmExit"
+>
+  <text class="exit-icon">×</text>
+  <text>{{isEnglish ? 'Quit' : '退出本局'}}</text>
+</view>

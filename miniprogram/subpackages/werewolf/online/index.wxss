@@ -1,0 +1,15 @@
+.online-entry { text-align: center; }
+.entry-mark { position: relative; display: flex; align-items: center; justify-content: center; width: 122rpx; height: 122rpx; margin: 22rpx auto 28rpx; border: 1rpx solid rgba(244, 201, 93, .34); border-radius: 34rpx; background: rgba(244, 201, 93, .06); transform: rotate(45deg); }
+.entry-mark text { color: #ff506c; font-size: 38rpx; font-weight: 900; transform: rotate(-45deg); }
+.entry-moon { position: absolute; width: 44rpx; height: 44rpx; border: 8rpx solid #f4c95d; border-top-color: transparent; border-radius: 50%; transform: rotate(-25deg); }
+.entry-card { display: flex; align-items: center; gap: 20rpx; margin-top: 36rpx; padding: 26rpx 24rpx; border: 1rpx solid rgba(238,63,99,.34); border-radius: 26rpx; background: linear-gradient(135deg,#1d2343,#171c35); text-align: left; }
+.entry-number { display: flex; flex: none; align-items: center; justify-content: center; width: 78rpx; height: 78rpx; color: #f4c95d; border-radius: 22rpx; background: rgba(244,201,93,.11); font-size: 34rpx; }
+.entry-copy { min-width: 0; }.entry-title { font-size: 28rpx; font-weight: 900; }.entry-desc { margin-top: 8rpx; color: #858dab; font-size: 20rpx; line-height: 1.45; }
+.entry-arrow { margin-left: auto; color: #ff506c; font-size: 46rpx; }
+.join-card { margin-top: 20rpx; text-align: left; }.join-title { font-size: 28rpx; font-weight: 900; }.join-tip { margin-top: 7rpx; color: #7f87a7; font-size: 20rpx; line-height: 1.45; }
+.scan-button { display: flex; align-items: center; justify-content: center; min-height: 72rpx; margin-top: 20rpx; color: #aebff8; border: 1rpx solid rgba(108,135,227,.28); border-radius: 18rpx; background: rgba(108,135,227,.08); font-size: 22rpx; font-weight: 800; }
+.code-row { display: grid; grid-template-columns: minmax(0,1fr) 138rpx; gap: 12rpx; margin-top: 13rpx; }
+.code-input { box-sizing: border-box; height: 76rpx; padding: 0 20rpx; color: #ffffff; border: 1rpx solid rgba(255,255,255,.1); border-radius: 18rpx; background: #11162d; font-family: monospace; font-size: 29rpx; letter-spacing: 8rpx; }
+.join-button { display: flex; align-items: center; justify-content: center; color: #69718f; border-radius: 18rpx; background: #252b48; font-size: 23rpx; font-weight: 900; }.join-button.ready { color: #101527; background: #f4c95d; }
+.rejoin { display: flex; align-items: center; justify-content: space-between; margin-top: 18rpx; padding: 18rpx 22rpx; color: #9bdab8; border-radius: 18rpx; background: rgba(69,214,138,.08); font-size: 21rpx; }
+.entry-note { margin-top: 30rpx; color: #555d7a; font-size: 18rpx; line-height: 1.5; }.entry-hover { opacity: .76; transform: scale(.985); }

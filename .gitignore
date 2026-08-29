@@ -1,0 +1,8 @@
+node_modules/
+cloudfunctions/**/node_modules/
+tmp/
+output/
+artifacts/
+.cloudbase/
+project.private.config.json
+*.log

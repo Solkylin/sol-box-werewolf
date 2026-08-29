@@ -1,0 +1,59 @@
+<view class="judge-page page-shell safe-bottom">
+  <view class="game-page-actions"><game-exit /><music-toggle inline="{{true}}" /></view>
+  <view class="eyebrow">FINAL JUDGEMENT</view>
+  <view class="page-title">{{title}}</view>
+  <view class="page-subtitle">{{subtitle}}</view>
+
+  <view class="countdown {{remainingSec <= 5 ? 'danger' : ''}}">{{timeText}}</view>
+
+  <view wx:if="{{companionMode}}" class="companion-vote-state">
+    <view class="vote-live-dot"></view>
+    <text>{{isEnglish ? voteTotal + ' / ' + voteExpected + ' votes received' : '已收到 ' + voteTotal + ' / ' + voteExpected + ' 票'}}</text>
+    <text wx:if="{{voteRound > 1}}" class="vote-round-label">{{isEnglish ? 'Revote round ' + voteRound : '第 ' + voteRound + ' 轮重新指认'}}</text>
+    <text wx:if="{{voteSyncText}}" class="vote-sync-warning">{{voteSyncText}}</text>
+    <text wx:if="{{voteSettlement}}" class="vote-settled-label">{{isEnglish ? 'Settled · ' + ((voteSettlement.abstainedVoterIds || []).length || 0) + ' abstention(s)' : '已结算 · 弃权 ' + ((voteSettlement.abstainedVoterIds || []).length || 0) + ' 人'}}</text>
+  </view>
+
+  <view wx:if="{{companionMode && voteRound > 1}}" class="revote-banner section-card">
+    <view class="revote-title">{{isEnglish ? 'Previous round tied' : '上一轮出现并列'}}</view>
+    <view class="revote-tip">{{isEnglish ? 'Only the tied seats can be selected in this round.' : '本轮只能在并列席位中重新指认；再次并列会继续开启下一轮。'}}</view>
+  </view>
+
+  <view wx:if="{{mode === 'seerHunt'}}" class="wolf-reveal section-card">
+    <view class="wolf-label">{{isEnglish ? 'The Werewolves are revealed' : '狼人已亮明身份'}}</view>
+    <view class="wolf-list">
+      <text wx:for="{{wolves}}" wx:key="id" class="wolf-name">{{item.name}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{mode === 'wolfHunt' && !discussionDone}}" class="discussion section-card">
+    <view class="discussion-icon">…</view>
+    <view class="discussion-title">{{isEnglish ? 'Discuss who might be a Werewolf' : '公开讨论谁是狼人'}}</view>
+    <view class="discussion-tip">{{isEnglish ? 'Choose a player when time ends, or finish the discussion early.' : '倒计时结束后选择一名玩家，也可以提前结束讨论。'}}</view>
+    <view class="ui-button secondary-button skip-button" hover-class="ui-button-hover" bindtap="skipDiscussion">{{isEnglish ? 'Start Voting Early' : '提前开始指认'}}</view>
+    <view wx:if="{{companionMode}}" class="ui-button ghost-button skip-button {{finalizingVote ? 'is-disabled' : ''}}" hover-class="ui-button-hover" bindtap="finishVoteEarly">{{isEnglish ? 'End now · abstentions count' : '现在结束 · 未投票记弃权'}}</view>
+  </view>
+
+  <view wx:else class="candidate-wrap">
+    <view class="candidate-label">{{isEnglish ? 'Tap to choose one player' : '点击选择一名玩家'}}</view>
+    <view class="candidate-grid">
+      <view wx:for="{{candidates}}" wx:key="id" class="candidate {{selectedId === item.id ? 'selected' : ''}}" data-id="{{item.id}}" bindtap="selectPlayer">
+        <view class="candidate-seat">{{item.seat}}</view>
+        <view class="candidate-name">{{item.name}}</view>
+        <view wx:if="{{item.isMayor}}" class="candidate-mayor">♛ {{isEnglish ? 'Mayor' : '村长'}}</view>
+        <view wx:if="{{questionTrackingEnabled}}" class="candidate-questions">{{isEnglish ? 'Q ' : '问 '}}{{item.questionCount || 0}}</view>
+        <view wx:if="{{companionMode}}" class="candidate-votes">{{item.voteCount || 0}} {{isEnglish ? 'vote(s)' : '票'}}</view>
+      </view>
+    </view>
+    <view wx:if="{{questionTrackingEnabled && selectedQuestionStat}}" class="question-stat-panel">
+      <view class="question-stat-head"><text>{{selectedQuestionStat.seat}}号 · {{selectedQuestionStat.name}}</text><text>{{isEnglish ? selectedQuestionStat.questionCount + ' questions' : '共提问 ' + selectedQuestionStat.questionCount + ' 次'}}</text></view>
+      <view class="answer-stat-grid">
+        <view wx:for="{{selectedQuestionStat.answerItems}}" wx:key="id" class="answer-stat {{item.tone}}"><text>{{item.icon}}</text><view>{{item.label}}</view><text class="answer-stat-count">{{item.count}}</text></view>
+      </view>
+    </view>
+    <view wx:if="{{companionMode}}" class="ui-button vote-leader-button {{leadingId ? '' : 'is-disabled'}}" hover-class="ui-button-hover" bindtap="useVoteLeader">{{isEnglish ? 'Select unique vote leader' : '选择伴侣屏唯一最高票'}}</view>
+    <view class="ui-button primary-button confirm-button {{finalizingVote ? 'is-disabled' : ''}}" hover-class="ui-button-hover" bindtap="confirmSelection">{{finalizingVote ? (isEnglish ? 'Settling…' : '结算中…') : (companionMode ? (isEnglish ? 'End vote and settle' : '结束投票并结算') : (isEnglish ? 'Confirm Choice' : '确认指认'))}}</view>
+    <view wx:if="{{companionMode && mode === 'wolfHunt' && !discussionDone}}" class="ui-button secondary-button skip-button {{finalizingVote ? 'is-disabled' : ''}}" hover-class="ui-button-hover" bindtap="skipDiscussion">{{isEnglish ? 'Start ballot now' : '现在开始投票'}}</view>
+    <view wx:if="{{companionMode}}" class="vote-abstention-hint">{{isEnglish ? 'Unsubmitted players are recorded as abstentions when you settle.' : '结束时仍未投票的玩家会自动记为弃权。'}}</view>
+  </view>
+</view>

@@ -1,0 +1,6 @@
+<view class="bridge page-shell safe-bottom">
+  <view class="bridge-mark {{failed ? 'failed' : ''}}">{{failed ? '!' : '4'}}</view>
+  <view class="bridge-title">{{failed ? (isEnglish ? 'Unable to load' : '加载失败') : (isEnglish ? 'Entering the village' : '正在进入人狼村')}}</view>
+  <view wx:if="{{!failed}}" class="bridge-spinner"></view>
+  <view wx:else class="bridge-retry" hover-class="bridge-retry-pressed" bindtap="forward">{{isEnglish ? 'Retry' : '重试'}}</view>
+</view>

@@ -1,0 +1,81 @@
+<view class="result-page page-shell safe-bottom {{villageWins ? 'village' : 'wolves'}}">
+  <music-toggle />
+  <view class="result-mark">{{villageWins ? '✓' : '▲'}}</view>
+  <view class="result-title">{{winnerTitle}}</view>
+  <view class="result-reason">{{reasonText}}</view>
+  <view wx:if="{{targetName}}" class="target-name">{{isEnglish ? 'Selected: ' : '本次指认：'}}{{targetName}}</view>
+  <view class="fun-title">{{isEnglish ? 'Game title' : '本局称号'}} · {{funTitle}}</view>
+
+  <view class="word-result section-card">
+    <view class="word-label">{{isEnglish ? 'Secret word' : '本局谜底'}}</view>
+    <view class="word-value">{{game.selectedWord}}</view>
+  </view>
+
+  <view class="review-card section-card">
+    <view class="list-title">{{isEnglish ? 'Game Review' : '对局复盘'}}</view>
+    <view class="stats-grid">
+      <view wx:for="{{stats}}" wx:key="label" class="stat-item">
+        <view class="stat-value">{{item.value}}</view>
+        <view class="stat-label">{{item.label}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{voteSettlement}}" class="vote-result-card section-card">
+    <view class="list-title">{{isEnglish ? 'Final vote' : '最终投票'}}</view>
+    <view wx:if="{{voteSettlement.round}}" class="vote-result-round">{{isEnglish ? 'Settled in round ' + voteSettlement.round : '第 ' + voteSettlement.round + ' 轮完成结算'}}</view>
+    <view class="vote-result-summary">{{isEnglish ? (voteSettlement.submittedVoterIds || []).length + ' submitted · ' + ((voteSettlement.abstainedVoterIds || []).length || 0) + ' abstained' : '已投 ' + (voteSettlement.submittedVoterIds || []).length + ' 票 · 弃权 ' + ((voteSettlement.abstainedVoterIds || []).length || 0) + ' 人'}}</view>
+    <view wx:if="{{voteSettlement.tiedTargetIds && voteSettlement.tiedTargetIds.length > 1}}" class="vote-result-note">{{isEnglish ? 'The highest vote was tied; no player was selected.' : '最高票并列，本局不指认具体玩家。'}}</view>
+    <view wx:else-if="{{voteSettlement.finalizeReason === 'timeout'}}" class="vote-result-note">{{isEnglish ? 'The timer ended; missing votes counted as abstentions.' : '计时结束，未投票自动记为弃权。'}}</view>
+    <view wx:else class="vote-result-note">{{isEnglish ? 'Settled by the Mayor.' : '由村长确认结束投票。'}}</view>
+    <view wx:if="{{voteHistory.length}}" class="vote-history-note">{{isEnglish ? voteHistory.length + ' tied round(s) led to this revote.' : '此前有 ' + voteHistory.length + ' 轮并列，已按规则缩小候选席位。'}}</view>
+  </view>
+
+  <view class="rating-card section-card">
+    <view class="list-title">{{isEnglish ? 'How was this secret word?' : '这个谜底体验如何？'}}</view>
+    <view class="rating-grid">
+      <view wx:for="{{ratingOptions}}" wx:key="id" class="rating-option {{wordRating === item.id ? 'selected' : ''}} {{wordRating && wordRating !== item.id ? 'muted' : ''}}" data-id="{{item.id}}" bindtap="rateCurrentWord">
+        <text class="rating-icon">{{item.icon}}</text><text>{{item.label}}</text>
+      </view>
+    </view>
+    <view class="rating-tip">{{isEnglish ? 'Ratings stay on this device and adjust future selection odds.' : '评价只保存在本机，并会调整该词之后的出现概率。'}}</view>
+  </view>
+
+  <view class="award-card section-card">
+    <view class="list-title">{{isEnglish ? 'Fun Awards' : '趣味称号投票'}}</view>
+    <view class="award-tabs">
+      <view wx:for="{{awardTypes}}" wx:key="id" class="award-tab {{activeAward === item.id ? 'active' : ''}}" data-id="{{item.id}}" bindtap="selectAwardType">
+        <text>{{item.icon}} {{item.label}}</text>
+      </view>
+    </view>
+    <view class="award-players">
+      <view wx:for="{{players}}" wx:key="id" class="award-player {{pendingAwardPlayerId === item.id ? 'selected' : ''}} {{activeAwardPlayerId === item.id ? 'confirmed' : ''}}" data-id="{{item.id}}" bindtap="voteAward">
+        {{isEnglish ? 'Seat ' + item.seat : item.seat + '号'}}
+      </view>
+    </view>
+    <view class="award-confirm {{pendingAwardPlayerId ? '' : 'is-disabled'}}" hover-class="ui-button-hover" bindtap="confirmAwardVote">
+      {{isEnglish ? 'Confirm ' + activeAwardLabel : '确认授予“' + activeAwardLabel + '”'}}
+    </view>
+    <view class="award-tip">{{isEnglish ? 'Choose a seat, then confirm. Confirmed titles appear below.' : '选择号码后确认；已确认称号会显示在下方身份卡片中。'}}</view>
+  </view>
+
+  <view class="role-list section-card">
+    <view class="list-title">{{isEnglish ? 'Role Reveal' : '身份揭晓'}}</view>
+    <view wx:for="{{players}}" wx:key="id" class="role-row">
+      <view class="role-symbol" style="color: {{item.roleColor}}; border-color: {{item.roleColor}}55">{{item.roleIcon}}</view>
+      <view class="role-player">
+        <view class="role-player-name">
+          <text>{{item.name}}</text>
+          <text wx:if="{{item.isMayor}}" class="mayor-text">♛ {{isEnglish ? 'Mayor' : '村长'}}</text>
+          <text wx:for="{{item.awardBadges}}" wx:for-item="badge" wx:key="id" class="role-award-text">{{badge.icon}} {{badge.label}}</text>
+        </view>
+        <view class="role-player-role" style="color: {{item.roleColor}}">{{item.roleName}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="button-stack result-actions">
+    <view class="ui-button primary-button" hover-class="ui-button-hover" bindtap="rematch">{{isEnglish ? 'Play Again with Same Settings' : '相同设置再来一局'}}</view>
+    <view class="ui-button ghost-button" hover-class="ui-button-hover" bindtap="backHome">{{isEnglish ? 'Back to Home' : '返回首页'}}</view>
+  </view>
+</view>

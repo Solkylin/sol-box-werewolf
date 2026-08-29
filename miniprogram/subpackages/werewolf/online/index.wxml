@@ -1,0 +1,28 @@
+<view class="online-entry page-shell safe-bottom">
+  <view class="entry-mark"><view class="entry-moon"></view><text>4</text></view>
+  <view class="eyebrow">HOST + COMPANION SCREENS</view>
+  <view class="page-title">{{isEnglish ? 'Companion Mode' : '多人伴侣模式'}}</view>
+  <view class="page-subtitle">{{isEnglish ? 'The Mayor controls the game. Every player gets a private role screen and final vote.' : '村长控制完整流程，每位玩家用自己的手机查看身份、夜间信息并参与最终投票。'}}</view>
+
+  <view class="entry-card host-card" hover-class="entry-hover" bindtap="startHost">
+    <view class="entry-number">♛</view>
+    <view class="entry-copy"><view class="entry-title">{{isEnglish ? 'I am the Mayor' : '我是村长 · 创建房间'}}</view><view class="entry-desc">{{isEnglish ? 'Configure the game, choose the word, then invite players.' : '设置阵容并选择谜底，然后展示二维码邀请玩家'}}</view></view>
+    <view class="entry-arrow">›</view>
+  </view>
+
+  <view class="join-card section-card">
+    <view class="join-title">{{isEnglish ? 'Join as a player' : '我是玩家 · 加入房间'}}</view>
+    <view class="join-tip">{{isEnglish ? 'Scan the Mayor’s code or enter the six digits.' : '扫描村长手机上的房间码，或输入 6 位数字房间号'}}</view>
+    <view class="scan-button" hover-class="entry-hover" bindtap="scanRoom">⌗ {{isEnglish ? 'Scan room code' : '扫描房间码'}}</view>
+    <view class="code-row">
+      <input class="code-input" type="number" maxlength="6" value="{{roomCode}}" placeholder="{{isEnglish ? '6-digit code' : '输入房间号'}}" bindinput="inputRoomCode" />
+      <view class="join-button {{roomCode.length === 6 ? 'ready' : ''}}" hover-class="entry-hover" bindtap="joinRoom">{{isEnglish ? 'Join' : '加入'}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{savedRoomCode}}" class="rejoin" hover-class="entry-hover" bindtap="rejoinRoom">
+    <text>{{isEnglish ? 'Rejoin room ' : '重新进入房间 '}}{{savedRoomCode}}</text><text>›</text>
+  </view>
+
+  <view class="entry-note">{{isEnglish ? 'Requires internet · 4–10 players · The host remains authoritative' : '需要联网 · 支持 4–10 人 · 断线后可凭原房间号恢复'}}</view>
+</view>

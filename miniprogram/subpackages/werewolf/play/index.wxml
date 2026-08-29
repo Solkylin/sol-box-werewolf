@@ -1,0 +1,66 @@
+<view class="play-page page-shell safe-bottom">
+  <view class="play-header">
+    <view class="secret-peek" hover-class="secret-peek-hover" bindtap="toggleSecretWord">
+      <view class="secret-label-row">
+        <view class="hidden-label">{{isEnglish ? 'Secret word' : '隐秘词语'}}</view>
+        <view class="peek-action">{{secretWordVisible ? (isEnglish ? 'Hide' : '隐藏') : (isEnglish ? 'Reveal' : '查看')}}</view>
+      </view>
+      <view class="hidden-word {{secretWordVisible ? 'is-revealed' : ''}}">{{secretWordVisible ? game.selectedWord : '＊＊＊'}}</view>
+    </view>
+    <view class="play-tools">
+      <game-exit />
+      <music-toggle inline="{{true}}" />
+      <view class="ui-button pause-button {{pauseSyncing ? 'is-disabled' : ''}}" hover-class="ui-button-hover" bindtap="togglePause">{{pauseSyncing ? (isEnglish ? 'Syncing' : '同步中') : (paused ? (isEnglish ? 'Resume' : '继续') : (isEnglish ? 'Pause' : '暂停'))}}</view>
+    </view>
+  </view>
+
+  <view class="timer-wrap {{remainingSec <= 30 ? 'danger' : ''}}">
+    <view class="timer-label">{{isEnglish ? 'Time remaining' : '剩余时间'}}</view>
+    <view class="timer-value">{{timeText}}</view>
+    <view wx:if="{{paused}}" class="paused-label">{{isEnglish ? 'Game paused' : '游戏已暂停'}}</view>
+  </view>
+
+  <view wx:if="{{questionTrackingEnabled}}" class="host-question-panel {{hasPendingQuestions ? 'has-question' : ''}}">
+    <view wx:if="{{currentQuestion}}" class="current-question-banner">
+      <text class="host-question-number">#{{currentQuestion.number}}</text>
+      <text class="host-question-author">{{currentQuestion.seat}}号 · {{currentQuestion.name}}</text>
+      <text class="host-question-status">{{isEnglish ? 'Now asking' : '正在提问'}}</text>
+    </view>
+    <view wx:if="{{hasMultiplePendingQuestions && !activeQuestion}}" class="question-select-hint">{{isEnglish ? 'Choose the number this answer belongs to' : '多人正在排队，请先选择本次回答对应的编号'}}</view>
+    <scroll-view wx:if="{{hasPendingQuestions}}" class="host-question-queue" scroll-y="{{shouldScrollQuestionQueue}}">
+      <view wx:for="{{pendingQuestions}}" wx:key="id" class="host-question-row {{selectedQuestionId === item.id ? 'selected' : ''}} {{questionActionId === item.id ? 'is-disabled' : ''}}" data-id="{{item.id}}" bindtap="selectQueuedQuestion">
+        <view class="host-question-main">
+          <view class="host-question-meta"><text class="host-question-number">#{{item.number}}</text><text class="host-question-author">{{item.seat}}号 · {{item.name}}</text><text wx:if="{{selectedQuestionId === item.id}}" class="host-question-status">{{isEnglish ? 'Selected' : '回答此项'}}</text></view>
+          <view wx:if="{{item.text}}" class="host-question-text">{{item.text}}</view>
+          <view wx:else class="host-question-text is-quick">{{isEnglish ? 'Spoken question' : '现场口头提问'}}</view>
+        </view>
+        <view class="question-reject" data-id="{{item.id}}" catchtap="rejectQueuedQuestion">{{isEnglish ? 'Return' : '打回'}}</view>
+      </view>
+    </scroll-view>
+    <view wx:else class="host-question-empty">{{isEnglish ? 'Waiting for a player to submit a numbered question' : '等待客机玩家提交带编号的问题'}}</view>
+  </view>
+
+  <view class="answer-prompt">
+    <view wx:if="{{latestAnswer}}" class="latest {{latestAnswer.tone}}">
+      <text wx:if="{{latestAnswer.questionNumber}}" class="latest-question-ref">#{{latestAnswer.questionNumber}} · {{latestAnswer.questionerSeat}}号</text>
+      <text class="latest-icon">{{latestAnswer.icon}}</text>
+      <text>{{latestAnswer.label}}</text>
+    </view>
+    <view wx:else class="prompt-empty">{{isEnglish ? 'The Mayor taps an answer after each question.' : '村长根据提问点击回答'}}</view>
+  </view>
+
+  <view wx:if="{{canUndo}}" class="undo-answer {{undoingAnswer || pauseSyncing ? 'is-disabled' : ''}}" hover-class="ui-button-hover" bindtap="undoLastAnswer">
+    <text>{{isEnglish ? 'Undo' : '撤销'}} “{{latestAnswer.label}}”</text>
+    <text class="undo-countdown">{{undoSeconds}}s</text>
+  </view>
+
+  <view class="answer-grid">
+    <view wx:for="{{answers}}" wx:key="id" class="ui-button answer-button {{item.tone}} {{index >= 3 ? 'wide' : ''}} {{paused || pauseSyncing || answeringQuestion || (questionTrackingEnabled && !activeQuestion) ? 'is-disabled' : ''}}" hover-class="ui-button-hover" data-id="{{item.id}}" bindtap="answerQuestion">
+      <text class="answer-icon">{{item.icon}}</text>
+      <text class="answer-label">{{item.label}}</text>
+    </view>
+  </view>
+
+  <view class="ui-button solved-button {{paused || pauseSyncing ? 'is-disabled' : ''}}" hover-class="ui-button-hover" bindtap="confirmSolved">{{isEnglish ? 'The Secret Word Was Guessed' : '有人猜中谜底'}}</view>
+  <view class="ui-button ghost-button skip-guessing-button {{paused || pauseSyncing || transitioning ? 'is-disabled' : ''}}" hover-class="ui-button-hover" bindtap="skipGuessing">{{isEnglish ? 'Skip guessing · start judgement' : '跳过猜词 · 进入指认'}}</view>
+</view>

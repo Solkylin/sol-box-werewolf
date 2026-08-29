@@ -1,0 +1,179 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/online/index"
+  ],
+  "subPackages": [
+    {
+      "root": "subpackages/werewolf",
+      "pages": [
+        "index",
+        "online/index",
+        "online-host/index",
+        "online-player/index",
+        "setup/index",
+        "custom-words/index",
+        "advanced/index",
+        "reveal/index",
+        "word/index",
+        "night/index",
+        "play/index",
+        "judgement/index",
+        "result/index",
+        "rules/index"
+      ]
+    },
+    {
+      "root": "subpackages/runyu",
+      "pages": ["index"]
+    },
+    {
+      "root": "subpackages/petsense",
+      "pages": ["index"]
+    },
+    {
+      "root": "subpackages/joyrevive",
+      "pages": ["index"]
+    },
+    {
+      "root": "subpackages/soltools",
+      "pages": ["notes/index", "ledger/index", "focus/index"]
+    },
+    {
+      "root": "subpackages/control",
+      "pages": [
+        "index",
+        "knowledge/index",
+        "knowledge-detail/index",
+        "reference/index",
+        "cases/index",
+        "lab/index",
+        "root-locus/index",
+        "tools/index",
+        "notes/index",
+        "backup/index",
+        "source/index",
+        "resources/index"
+      ]
+    },
+    {
+      "root": "subpackages/control-analysis",
+      "pages": ["analysis/index"]
+    },
+    {
+      "root": "subpackages/control-model-composer",
+      "pages": ["index"]
+    },
+    {
+      "root": "subpackages/control-frequency-digital",
+      "pages": ["index"]
+    },
+    {
+      "root": "subpackages/control-recursive-estimation",
+      "pages": ["index"]
+    },
+    {
+      "root": "subpackages/control-nonlinear-multirate",
+      "pages": ["index"]
+    },
+    {
+      "root": "subpackages/control-metrology-calibration",
+      "pages": ["index"]
+    },
+    {
+      "root": "subpackages/control-datasets",
+      "pages": ["index", "challenge/index", "diagnostic/index", "real-cases/index"]
+    },
+    {
+      "root": "subpackages/control-identification",
+      "pages": ["index", "design/index", "uncertainty/index"]
+    },
+    {
+      "root": "subpackages/control-identification-advanced",
+      "pages": ["index", "stage8b/index"]
+    },
+    {
+      "root": "subpackages/control-state-space-mimo",
+      "pages": ["index"]
+    },
+    {
+      "root": "subpackages/control-evidence",
+      "pages": ["index"]
+    },
+    {
+      "root": "subpackages/control-objects",
+      "pages": ["index", "cart-pole/index", "gimbal-3axis/index", "drone-6dof/index", "robot-2link/index"]
+    },
+    {
+      "root": "subpackages/control-process-objects",
+      "pages": ["index", "quadruple-tank/index"]
+    },
+    {
+      "root": "subpackages/control-servo-platform",
+      "pages": ["index", "stage8d/index"]
+    },
+    {
+      "root": "subpackages/control-ws-integrated",
+      "pages": ["index"]
+    },
+    {
+      "root": "subpackages/control-assurance",
+      "pages": ["index", "bayesian/index", "fusion/index", "robust/index", "stage8c/index", "fault-chain/index"]
+    },
+    {
+      "root": "subpackages/control-presentation",
+      "pages": ["index", "card/index", "learning-path/index"]
+    },
+    {
+      "root": "subpackages/control-nonlinear-hybrid",
+      "pages": ["index", "lyapunov/index", "barrier/index", "hybrid/index"]
+    },
+    {
+      "root": "subpackages/control-sampled-reachability",
+      "pages": ["index", "sample-hold/index", "event-trigger/index", "reachability/index"]
+    },
+    {
+      "root": "subpackages/control-temporal-contracts",
+      "pages": ["index", "contract/index", "monitor/index", "reduction/index"]
+    },
+    {
+      "root": "subpackages/control-task-automata",
+      "pages": ["index", "automaton/index", "composition/index", "replay/index"]
+    },
+    {
+      "root": "subpackages/control-partial-observation",
+      "pages": ["index", "projection/index", "ambiguity/index", "counterfactual/index"]
+    },
+    {
+      "root": "subpackages/control-multi-observer",
+      "pages": ["index", "observers/index", "fusion/index", "disagreement/index"]
+    },
+    {
+      "root": "subpackages/control-observer-protocol",
+      "pages": ["index", "evolution/index", "delivery/index", "compatibility/index"]
+    },
+    {
+      "root": "subpackages/control-reading",
+      "pages": [
+        "learning/index",
+        "learning-detail/index"
+      ]
+    }
+  ],
+  "window": {
+    "backgroundColor": "#0b0d1a",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#11152a",
+    "navigationBarTitleText": "Sol.Box",
+    "navigationBarTextStyle": "white"
+  },
+  "usingComponents": {
+    "music-toggle": "/shared/music-toggle/index",
+    "game-exit": "/shared/game-exit/index"
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "__usePrivacyCheck__": true
+}
+

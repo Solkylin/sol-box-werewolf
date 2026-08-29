@@ -1,0 +1,115 @@
+<view class="page-shell safe-bottom">
+  <music-toggle />
+  <view class="eyebrow">{{companionMode ? 'HOST + COMPANIONS' : 'SINGLE DEVICE'}}</view>
+  <view class="page-title">{{companionMode ? (isEnglish ? 'Companion Mode' : '多人伴侣模式') : (isEnglish ? 'Single Device' : '单设备模式')}}</view>
+  <view class="page-subtitle">{{companionMode ? (isEnglish ? 'Configure the game as Mayor. Players join after you choose the word.' : '村长先完成阵容和选词，随后邀请其他玩家扫码加入。') : (isEnglish ? 'Choose the players and roles, then pass the phone around.' : '选好人数与阵容后，把手机依次传给每位玩家。')}}</view>
+
+  <view class="setting section-card first-card">
+    <view class="setting-head">
+      <view class="setting-copy">
+        <view class="setting-label">{{isEnglish ? 'Players' : '游戏人数'}}</view>
+        <view class="setting-tip">{{isEnglish ? '4–10 players' : '支持 4–10 人'}}</view>
+      </view>
+      <view class="stepper">
+        <view class="ui-button step-button" hover-class="ui-button-hover" data-delta="-1" bindtap="changePlayers">−</view>
+        <text class="step-value">{{playerCount}}</text>
+        <view class="ui-button step-button" hover-class="ui-button-hover" data-delta="1" bindtap="changePlayers">＋</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="setting section-card">
+    <view class="setting-head">
+      <view class="setting-copy">
+        <view class="setting-label">{{isEnglish ? 'Werewolves' : '狼人数量'}}</view>
+        <view class="setting-tip">{{isEnglish ? '2 by default with 7+ players' : '7 人以上默认 2 狼'}}</view>
+      </view>
+      <view class="stepper">
+        <view class="ui-button step-button" hover-class="ui-button-hover" data-delta="-1" bindtap="changeWolves">−</view>
+        <text class="step-value danger">{{wolfCount}}</text>
+        <view class="ui-button step-button" hover-class="ui-button-hover" data-delta="1" bindtap="changeWolves">＋</view>
+      </view>
+    </view>
+    <view class="role-summary">
+      <view class="role-chip seer">{{isEnglish ? 'Seer' : '先知'}} 1</view>
+      <view class="role-chip wolf">{{isEnglish ? 'Werewolf' : '狼人'}} {{wolfCount}}</view>
+      <view class="role-chip villager">{{isEnglish ? 'Villager' : '村民'}} {{villagerCount}}</view>
+    </view>
+  </view>
+
+  <view class="setting section-card">
+    <view class="setting-label">{{isEnglish ? 'Mayor seat' : '村长座位'}}</view>
+    <view class="setting-tip">{{companionMode ? (isEnglish ? 'Choose which seat belongs to this host phone.' : '选择村长本人所在座位；本机将作为主持控制端') : (isEnglish ? 'The Mayor also receives a random secret role.' : '村长也会随机获得先知、狼人或村民身份')}}</view>
+    <view class="seat-grid">
+      <view wx:for="{{seats}}" wx:key="index" class="seat {{mayorIndex === item.index ? 'selected' : ''}}" data-index="{{item.index}}" bindtap="selectMayor">
+        {{item.label}}
+      </view>
+    </view>
+  </view>
+
+  <view class="setting section-card">
+    <view class="setting-label">{{isEnglish ? 'Word difficulty' : '谜底难度'}}</view>
+    <view class="difficulty-list">
+      <view wx:for="{{difficulties}}" wx:key="id" class="difficulty {{difficulty === item.id ? 'selected' : ''}}" data-id="{{item.id}}" bindtap="selectDifficulty">
+        {{item.displayName}}
+      </view>
+    </view>
+  </view>
+
+  <view class="setting section-card">
+    <view class="setting-label">{{isEnglish ? 'Theme pack' : '主题词包'}}</view>
+    <view class="setting-tip">{{isEnglish ? 'Limits the topic range. Mixed is best for a first game.' : '限定候选词的知识范围，综合混合最适合初次游玩'}}</view>
+    <view class="theme-grid">
+      <view wx:for="{{themes}}" wx:key="id" class="theme-option {{theme === item.id ? 'selected' : ''}}" data-id="{{item.id}}" bindtap="selectTheme">
+        <view class="theme-name">{{item.displayName}}</view>
+        <view class="theme-desc">{{item.displayDescription}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="setting section-card">
+    <view class="setting-label">{{isEnglish ? 'Word source' : '词库来源'}}</view>
+    <view class="setting-tip">{{isEnglish ? customWordCount + ' custom words saved · ' + customEligibleCount + ' match this theme' : '本机已保存 ' + customWordCount + ' 个自建词 · 当前主题可用 ' + customEligibleCount + ' 个'}}</view>
+    <view class="word-source-grid">
+      <view wx:for="{{wordSources}}" wx:key="id" class="source-option {{wordSource === item.id ? 'selected' : ''}} {{item.id === 'custom' && !customEligibleCount ? 'unavailable' : ''}}" data-id="{{item.id}}" bindtap="selectWordSource">
+        <view class="source-name">{{item.displayName}}</view>
+        <view class="source-desc">{{item.displayDescription}}</view>
+      </view>
+    </view>
+    <view wx:if="{{wordSource === 'custom'}}" class="custom-source-tip">{{isEnglish ? 'If fewer than 6 entries match this theme, all available entries will be shown.' : '若当前主题不足 6 个自建词，选词页会显示现有的全部词条。'}}</view>
+    <view class="custom-library-entry" bindtap="openCustomWords">
+      <view>
+        <view class="custom-entry-title">{{isEnglish ? 'Manage Custom Library' : '管理自建词库'}}</view>
+        <view class="custom-entry-tip">{{isEnglish ? 'Batch input, import TXT / CSV, categorize and delete' : '批量输入、导入 TXT / CSV、分类与删除词条'}}</view>
+      </view>
+      <text class="custom-entry-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="setting section-card">
+    <view class="setting-head duration-head">
+      <view class="setting-copy">
+        <view class="setting-label">{{isEnglish ? 'Guessing time' : '猜词时间'}}</view>
+        <view class="setting-tip">{{isEnglish ? '30-second steps, from 1 to 15 minutes' : '每次调整 30 秒，范围 1–15 分钟'}}</view>
+      </view>
+      <view class="stepper duration-stepper">
+        <view class="ui-button step-button" hover-class="ui-button-hover" data-delta="-30" bindtap="adjustDuration">−</view>
+        <text class="step-value duration-value">{{durationText}}</text>
+        <view class="ui-button step-button" hover-class="ui-button-hover" data-delta="30" bindtap="adjustDuration">＋</view>
+      </view>
+    </view>
+    <view class="duration-presets">
+      <view wx:for="{{durationPresets}}" wx:key="seconds" class="duration-preset {{durationSec === item.seconds ? 'selected' : ''}}" data-seconds="{{item.seconds}}" bindtap="selectDuration">
+        {{item.displayLabel}}
+      </view>
+    </view>
+  </view>
+
+  <view class="advanced-entry" bindtap="openAdvancedSettings">
+    <text>{{isEnglish ? 'Advanced Settings' : '高级设置'}}</text>
+    <text class="advanced-summary">{{advancedSummary}}</text>
+    <text class="advanced-arrow">›</text>
+  </view>
+
+  <view class="ui-button primary-button start-button" hover-class="ui-button-hover" bindtap="startGame">{{companionMode ? (isEnglish ? 'Next · Choose Secret Word' : '下一步 · 选择谜底') : (isEnglish ? 'Deal Roles' : '开始发身份')}}</view>
+</view>

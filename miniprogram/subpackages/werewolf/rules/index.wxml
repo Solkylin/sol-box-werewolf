@@ -1,0 +1,42 @@
+<view class="page-shell safe-bottom">
+  <music-toggle />
+  <view class="eyebrow">HOW TO PLAY</view>
+  <view class="page-title">{{isEnglish ? 'How to Play' : '游戏规则'}}</view>
+  <view class="page-subtitle">{{isEnglish ? 'Guess the word, hide your role, and add just enough misdirection.' : '猜词、隐藏身份，以及一点恰到好处的误导。'}}</view>
+
+  <view class="rule-card section-card">
+    <view class="rule-number">1</view>
+    <view class="rule-copy">
+      <view class="rule-title">{{isEnglish ? 'Receive secret roles' : '获得秘密身份'}}</view>
+      <view class="rule-text">{{isEnglish ? 'One Seer, one or two Werewolves, and Villagers. The Mayor also gets a secret role.' : '一名先知、一至两名狼人，其余为村民。村长也会拥有一个秘密身份。'}}</view>
+    </view>
+  </view>
+  <view class="rule-card section-card">
+    <view class="rule-number">2</view>
+    <view class="rule-copy">
+      <view class="rule-title">{{isEnglish ? 'Choose the secret word' : '选择并查看谜底'}}</view>
+      <view class="rule-text">{{isEnglish ? 'The Mayor chooses and moderates with it. At night, only the Seer and Werewolves receive it on their private screens.' : '村长选择谜底并据此主持；夜间只有先知和狼人会在各自的私密屏幕收到谜底。'}}</view>
+    </view>
+  </view>
+  <view class="rule-card section-card">
+    <view class="rule-number">3</view>
+    <view class="rule-copy">
+      <view class="rule-title">{{isEnglish ? 'Guess against the clock' : '限时猜词'}}</view>
+      <view class="rule-text">{{isEnglish ? 'The default is five minutes. Ask the Mayor questions; the Mayor can only use the five on-screen answers.' : '默认五分钟，也可在开局时调整。所有人向村长提问，村长只能通过屏幕上的五种答案回应。'}}</view>
+    </view>
+  </view>
+  <view class="rule-card section-card">
+    <view class="rule-number">4</view>
+    <view class="rule-copy">
+      <view class="rule-title">{{isEnglish ? 'Determine the winner' : '决定胜负'}}</view>
+      <view class="rule-text">{{isEnglish ? 'If the word is guessed, Werewolves get 15 seconds to identify the Seer. If time runs out, everyone discusses for 60 seconds and identifies a Werewolf.' : '猜中后，狼人有 15 秒指认先知；超时未猜中，大家有 60 秒讨论并指认狼人。'}}</view>
+    </view>
+  </view>
+
+  <view class="role-guide section-card">
+    <view class="guide-title">{{isEnglish ? 'Role Goals' : '角色目标'}}</view>
+    <view class="guide-row"><text class="guide-role seer">{{isEnglish ? 'Seer' : '先知'}}</text><text>{{isEnglish ? 'Quietly guide the group without being exposed.' : '暗中引导大家猜中，不要被狼人识破。'}}</text></view>
+    <view class="guide-row"><text class="guide-role wolf">{{isEnglish ? 'Werewolf' : '狼人'}}</text><text>{{isEnglish ? 'Misdirect naturally, or identify the Seer at the end.' : '自然地误导大家，或在最后找出先知。'}}</text></view>
+    <view class="guide-row"><text class="guide-role villager">{{isEnglish ? 'Villager' : '村民'}}</text><text>{{isEnglish ? 'Ask useful questions, find the word and watch for misdirection.' : '积极提问，找出谜底并观察谁在误导。'}}</text></view>
+  </view>
+</view>

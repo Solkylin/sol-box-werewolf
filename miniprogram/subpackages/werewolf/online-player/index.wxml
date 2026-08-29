@@ -1,0 +1,109 @@
+<view class="companion page-shell safe-bottom">
+  <view class="companion-top"><view class="room-pill"># {{roomCode}}</view><view class="connection-dot"></view><view class="connection-text">{{connectionText}}</view><music-toggle inline="{{true}}" /></view>
+
+  <view wx:if="{{state && state.phase === 'closed'}}" class="phase-view result-view">
+    <view class="result-mark">×</view>
+    <view class="phase-title">{{isEnglish ? 'This room has closed' : '本局房间已关闭'}}</view>
+    <view class="phase-tip">{{isEnglish ? 'The Mayor ended this game. Return to the home page to join another room.' : '村长已结束本局，可返回首页加入新的房间。'}}</view>
+    <view class="ui-button primary-button home-action" bindtap="backHome">{{isEnglish ? 'Back to Werewolf Village' : '返回人狼村首页'}}</view>
+  </view>
+
+  <view wx:elif="{{!joined && state && !state.canJoin}}" class="phase-view result-view">
+    <view class="result-mark">!</view>
+    <view class="phase-title">{{state.phase === 'lobby' ? (isEnglish ? 'This room is full' : '房间人数已满') : (isEnglish ? 'This game has already started' : '本局已经开始')}}</view>
+    <view class="phase-tip">{{isEnglish ? 'Ask the Mayor for a new room invitation.' : '请联系村长获取新的房间邀请。'}}</view>
+    <view class="ui-button primary-button home-action" bindtap="backHome">{{isEnglish ? 'Back to Werewolf Village' : '返回人狼村首页'}}</view>
+  </view>
+
+  <view wx:elif="{{!joined}}" class="join-view">
+    <view class="join-icon">◉</view>
+    <view class="page-title">{{isEnglish ? 'Join the table' : '加入本局游戏'}}</view>
+    <view class="page-subtitle">{{isEnglish ? 'Your role and private information only appear on this device.' : '身份和私密信息只会显示在这台手机上。'}}</view>
+    <view class="nickname-card section-card">
+      <view class="nickname-label">{{isEnglish ? 'Player nickname' : '玩家昵称'}}</view>
+      <input class="nickname-input" maxlength="12" value="{{nickname}}" placeholder="{{isEnglish ? 'Your name' : '输入昵称'}}" bindinput="inputNickname" />
+      <view class="ui-button primary-button join-action {{joining ? 'is-disabled' : ''}}" bindtap="confirmJoin">{{joining ? (isEnglish ? 'Joining…' : '正在加入…') : (isEnglish ? 'Join room ' + roomCode : '加入房间 ' + roomCode)}}</view>
+    </view>
+  </view>
+
+  <block wx:else>
+    <view wx:if="{{state.phase === 'lobby'}}" class="phase-view waiting-view">
+      <view class="seat-medal">{{self.seat}}</view>
+      <view class="phase-kicker">{{isEnglish ? 'YOU ARE IN' : '已进入房间'}}</view>
+      <view class="phase-title">{{self.name}}</view>
+      <view wx:if="{{self.isMayor}}" class="mayor-chip">♛ {{isEnglish ? 'Mayor' : '村长'}}</view>
+      <view class="phase-tip">{{isEnglish ? 'Waiting for the Mayor to deliver roles.' : '等待村长发放身份，请不要离开此页面。'}}</view>
+      <view class="joined-progress"><view class="joined-fill" style="width:{{state.joinedCount / state.playerCount * 100}}%"></view></view>
+      <view class="joined-text">{{state.joinedCount}} / {{state.playerCount}} {{isEnglish ? 'joined' : '人已入座'}}</view>
+    </view>
+
+    <view wx:elif="{{state.phase === 'roles'}}" class="phase-view role-view">
+      <view wx:if="{{!roleRevealed}}" class="privacy-card section-card">
+        <view class="privacy-seat">{{self.seat}}</view><view class="privacy-title">{{isEnglish ? 'Your role is ready' : '你的身份已经发放'}}</view><view class="privacy-tip">{{isEnglish ? 'Check that nobody else can see your screen.' : '确认周围没人偷看，再点击查看身份。'}}</view>
+        <view class="ui-button primary-button role-action" bindtap="revealRole">{{isEnglish ? 'Reveal my role' : '查看我的身份'}}</view>
+      </view>
+      <view wx:else class="role-card section-card" style="border-color:{{roleMeta.color}}66">
+        <view class="role-icon" style="color:{{roleMeta.color}}">{{roleMeta.icon}}</view><view class="role-prefix">{{isEnglish ? 'Your role is' : '你的身份是'}}</view><view class="role-name" style="color:{{roleMeta.color}}">{{roleMeta.name}}</view><view class="role-desc">{{roleMeta.description}}</view>
+        <view wx:if="{{self.isMayor}}" class="mayor-chip">♛ {{isEnglish ? 'Mayor' : '村长'}}</view>
+        <view class="ui-button secondary-button role-action" bindtap="hideRole">{{isEnglish ? 'Got it · Hide role' : '记住了 · 隐藏身份'}}</view>
+      </view>
+      <view class="role-confirm-panel section-card">
+        <view class="phase-tip">{{roleConfirmed ? (isEnglish ? 'The Mayor can see that you are ready.' : '村长已看到你确认完成。') : (isEnglish ? 'After memorising your role, confirm it so the Mayor can track readiness.' : '记住身份后点击确认，村长可以看到你的准备状态。')}}</view>
+        <view class="ui-button {{roleConfirmed ? 'secondary-button' : 'primary-button'}} role-action {{confirmingRole || roleConfirmed ? 'is-disabled' : ''}}" bindtap="confirmRole">{{roleConfirmed ? (isEnglish ? 'Role confirmed' : '已确认身份') : (confirmingRole ? (isEnglish ? 'Confirming…' : '确认中…') : (isEnglish ? 'I have memorised my role' : '我已记住身份'))}}</view>
+      </view>
+      <view class="phase-tip">{{isEnglish ? 'Wait for the Mayor to begin the night.' : '看完后保持安静，等待村长开始夜间流程。'}}</view>
+    </view>
+
+    <view wx:elif="{{state.phase === 'night'}}" class="phase-view night-view">
+      <view class="night-orbit"><view class="night-moon"></view></view>
+      <view class="phase-kicker">{{isEnglish ? 'NIGHT GUIDE' : '夜间指引'}} {{state.nightStep + 1}} / 6</view>
+      <view class="phase-title">{{nightText}}</view>
+      <view wx:if="{{state.secretWord}}" class="private-word section-card"><view class="private-label">{{isEnglish ? 'Your side may view the word' : '你的身份可以查看谜底'}}</view><view class="private-value">{{state.secretWord}}</view><view class="private-warning">{{isEnglish ? 'Remember it, then keep your eyes closed.' : '记住谜底，并按村长提示及时闭眼。'}}</view></view>
+      <view wx:else class="eyes-closed section-card"><view class="closed-symbol">— —</view><view>{{isEnglish ? 'Keep your eyes closed and do not touch the screen.' : '请保持闭眼，不要操作屏幕。'}}</view></view>
+    </view>
+
+    <view wx:elif="{{state.phase === 'play'}}" class="phase-view play-view">
+      <view class="phase-kicker">{{isEnglish ? 'GUESSING PHASE' : '猜词阶段'}}</view><view class="companion-timer {{remainingSec <= 30 ? 'danger' : ''}}">{{timeText}}</view>
+      <view wx:if="{{state.latestAnswer}}" class="latest-answer {{state.latestAnswer.tone}}">
+        <text wx:if="{{state.latestAnswer.questionNumber}}" class="latest-question-number">#{{state.latestAnswer.questionNumber}} · {{state.latestAnswer.questionerSeat}}号</text>
+        <text class="latest-answer-mark">{{state.latestAnswer.icon}}</text><text>{{state.latestAnswer.label}}</text>
+      </view><view wx:else class="phase-tip">{{isEnglish ? 'Ask questions aloud. The Mayor records each answer.' : '面对面向村长提问，回答会同步显示在这里。'}}</view>
+      <view wx:if="{{state.questionTrackingEnabled}}" class="question-tools">
+        <view wx:if="{{currentQuestion}}" class="companion-current-question">
+          <view class="current-question-head"><text class="question-number">#{{currentQuestion.number}}</text><text class="current-question-author">{{currentQuestion.seat}}号 · {{currentQuestion.name}}</text><text class="current-question-live">{{isEnglish ? 'NOW ASKING' : '正在提问'}}</text></view>
+          <view wx:if="{{currentQuestion.text}}" class="question-text">{{currentQuestion.text}}</view>
+        </view>
+        <view wx:if="{{hasVisibleQuestions}}" class="question-feed">
+          <view wx:for="{{visibleQuestions}}" wx:key="id" class="question-item {{item.status}}">
+            <view class="question-item-head"><text class="question-number">#{{item.number}}</text><text class="question-author">{{item.seat}}号 · {{item.name}}</text><text wx:if="{{item.answerId}}" class="question-answer {{item.answerTone}}">{{item.answerLabel}}</text><text wx:else class="question-status {{item.status}}">{{item.statusLabel}}</text><text wx:if="{{item.canWithdraw}}" class="question-withdraw {{withdrawingQuestion ? 'is-disabled' : ''}}" data-id="{{item.id}}" catchtap="withdrawOwnQuestion">{{isEnglish ? 'Withdraw' : '撤回'}}</text></view>
+            <view wx:if="{{item.text}}" class="question-text">{{item.text}}</view>
+          </view>
+        </view>
+        <view wx:if="{{!questionComposerOpen}}" class="question-action-row">
+          <view class="ui-button question-open {{state.paused || remainingSec <= 0 || submittingQuestion || ownPendingQuestion ? 'is-disabled' : ''}}" hover-class="ui-button-hover" bindtap="submitQuickQuestion">＋ {{submittingQuestion ? (isEnglish ? 'Sending…' : '登记中…') : (ownPendingQuestion ? (isEnglish ? 'Waiting for answer' : '等待村长处理') : (isEnglish ? 'I am asking' : '我来提问'))}}</view>
+          <view class="ui-button question-detail {{state.paused || remainingSec <= 0 || submittingQuestion || ownPendingQuestion ? 'is-disabled' : ''}}" hover-class="ui-button-hover" bindtap="openQuestionComposer">{{isEnglish ? 'Add text' : '记录内容'}}</view>
+        </view>
+        <view wx:else class="question-composer">
+          <input class="question-input" maxlength="120" value="{{questionDraft}}" placeholder="{{isEnglish ? 'Type the question you just asked aloud' : '输入你刚才当面提出的问题'}}" bindinput="inputQuestion" confirm-type="send" bindconfirm="confirmQuestion" />
+          <view class="question-compose-actions"><view class="ui-button question-cancel" hover-class="ui-button-hover" bindtap="closeQuestionComposer">{{isEnglish ? 'Cancel' : '取消'}}</view><view class="ui-button question-submit {{!questionReady || submittingQuestion || state.paused || remainingSec <= 0 || ownPendingQuestion ? 'is-disabled' : ''}}" hover-class="ui-button-hover" bindtap="confirmQuestion">{{submittingQuestion ? (isEnglish ? 'Sending…' : '提交中…') : (isEnglish ? 'Send' : '提交问题')}}</view></view>
+        </view>
+      </view>
+      <view class="identity-reminder section-card" bindtap="toggleRoleSecret"><view class="reminder-role" style="color:{{roleMeta.color}}">{{roleRevealed ? roleMeta.icon + ' ' + roleMeta.name : (isEnglish ? 'Your role is hidden' : '身份已隐藏')}}</view><view class="secret-toggle">{{roleRevealed ? (isEnglish ? 'Tap to hide your role' : '点击隐藏身份') : (isEnglish ? 'Tap to view your role' : '点击查看身份')}}</view></view>
+      <view class="identity-reminder section-card" bindtap="toggleSecret"><view class="reminder-role">{{isEnglish ? 'Secret word' : '本局谜底'}}</view><view wx:if="{{state.secretWord}}" class="secret-toggle">{{secretVisible ? state.secretWord : (isEnglish ? 'Tap to recall the word' : '点击回看谜底')}}</view><view wx:else class="secret-toggle">{{isEnglish ? 'You do not know the secret word.' : '你不知道本局谜底。'}}</view></view>
+    </view>
+
+    <view wx:elif="{{state.phase === 'seerHunt' || state.phase === 'wolfHunt'}}" class="phase-view vote-view">
+      <view class="phase-kicker">FINAL JUDGEMENT</view><view class="phase-title">{{state.phase === 'seerHunt' ? (isEnglish ? 'Werewolves identify the Seer' : '狼人指认先知') : (isEnglish ? 'Vote for a Werewolf' : '共同指认狼人')}}</view><view class="vote-timer">{{timeText}}</view>
+      <view wx:if="{{state.voteRound > 1}}" class="revote-banner section-card"><view class="revote-title">{{isEnglish ? 'Revote round ' + state.voteRound : '第 ' + state.voteRound + ' 轮重新指认'}}</view><view class="revote-tip">{{isEnglish ? 'The previous round was tied. Only the tied seats are eligible now.' : '上一轮最高票并列，本轮只能在并列席位中重新指认。'}}</view></view>
+      <view wx:if="{{state.canVote}}" class="vote-panel section-card"><view class="vote-hint">{{isEnglish ? 'Choose one seat, then submit. Tap each card to inspect its question record.' : '选择一名玩家并提交；点击号码卡片可同时查看其提问记录。'}}</view><view class="vote-grid"><view wx:for="{{state.candidates}}" wx:key="id" class="vote-seat {{selectedVoteId === item.id ? 'selected' : ''}}" data-id="{{item.id}}" bindtap="selectVote"><view>{{item.seat}}</view><text>{{item.name}}</text><text wx:if="{{state.questionTrackingEnabled}}" class="vote-question-count">{{isEnglish ? 'Q ' : '问 '}}{{item.questionCount || 0}}</text></view></view><view wx:if="{{state.questionTrackingEnabled && selectedQuestionStat}}" class="player-question-stats"><view class="player-stat-head"><text>{{selectedQuestionStat.seat}}号 · {{selectedQuestionStat.name}}</text><text>{{isEnglish ? selectedQuestionStat.questionCount + ' questions' : '提问 ' + selectedQuestionStat.questionCount + ' 次'}}</text></view><view class="player-answer-stats"><view wx:for="{{selectedQuestionStat.answerItems}}" wx:key="id" class="player-answer-stat {{item.tone}}"><text>{{item.icon}}</text><view>{{item.label}}</view><text class="player-answer-count">{{item.count}}</text></view></view></view><view class="ui-button primary-button vote-action {{selectedVoteId && !submittingVote ? '' : 'is-disabled'}}" bindtap="confirmVote">{{state.selfVoteId ? (isEnglish ? 'Update my vote' : '更新我的投票') : (isEnglish ? 'Submit my vote' : '提交投票')}}</view></view>
+      <view wx:else class="eyes-closed section-card"><view class="closed-symbol">✓</view><view>{{isEnglish ? 'Your role does not vote in this stage. Wait for the result.' : '你的身份不参与这一阶段投票，请等待结果。'}}</view></view>
+      <view class="vote-progress">{{state.voteSummary.total}} / {{state.voteSummary.expected}} {{isEnglish ? 'votes received' : '票已提交'}}</view>
+    </view>
+
+    <view wx:elif="{{state.phase === 'result'}}" class="phase-view result-view">
+      <view class="result-mark {{state.outcome.winner}}">{{state.outcome.winner === 'village' ? '✓' : '▲'}}</view><view class="phase-title">{{winnerTitle}}</view><view class="result-word"><text>{{isEnglish ? 'Secret word' : '本局谜底'}}</text><view>{{state.secretWord}}</view></view>
+      <view class="result-list section-card"><view wx:for="{{resultPlayers}}" wx:key="id" class="result-player"><view class="result-seat">{{item.seat}}</view><view class="result-name">{{item.name}} <text wx:if="{{item.isMayor}}">♛</text></view><view class="result-role" style="color:{{item.roleMeta.color}}">{{item.roleMeta.icon}} {{item.roleMeta.name}}</view></view></view>
+      <view class="ui-button primary-button home-action" bindtap="backHome">{{isEnglish ? 'Back to Werewolf Village' : '返回人狼村首页'}}</view>
+    </view>
+  </block>
+</view>

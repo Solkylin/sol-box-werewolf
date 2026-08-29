@@ -1,0 +1,90 @@
+.night-page { display: flex; align-items: center; flex-direction: column; text-align: center; }
+.night-sky { position: relative; width: 280rpx; height: 220rpx; margin-top: 20rpx; }
+.night-moon { position: absolute; top: 36rpx; left: 86rpx; width: 120rpx; height: 120rpx; border: 22rpx solid #f4c95d; border-top-color: transparent; border-right-color: transparent; border-radius: 50%; transform: rotate(-25deg); box-shadow: -18rpx 18rpx 46rpx rgba(244, 201, 93, 0.18); }
+.star { position: absolute; color: #989fce; }
+.star-one { top: 10rpx; right: 12rpx; font-size: 44rpx; }
+.star-two { top: 90rpx; left: 10rpx; font-size: 60rpx; }
+.star-three { right: 40rpx; bottom: 20rpx; font-size: 32rpx; }
+.step-count { color: #777f9f; font-size: 23rpx; letter-spacing: 4rpx; }
+.actor { margin-top: 28rpx; color: #ee3f63; font-size: 32rpx; font-weight: 800; }
+.night-title { margin-top: 12rpx; font-size: 54rpx; font-weight: 900; }
+.night-tip { max-width: 560rpx; margin-top: 20rpx; color: #aeb4d1; font-size: 25rpx; line-height: 1.55; }
+.auto-status { display: flex; align-items: center; justify-content: center; width: 100%; margin-top: 22rpx; color: #737b9c; font-size: 22rpx; line-height: 1.4; }
+.auto-status.running { color: #9ea6c7; }
+.auto-dot { flex: none; width: 12rpx; height: 12rpx; margin-right: 12rpx; border-radius: 50%; background: #68708f; }
+.auto-status.running .auto-dot { background: #45d68a; box-shadow: 0 0 16rpx rgba(69, 214, 138, 0.55); }
+.secret-word {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 360rpx;
+  margin-top: 32rpx;
+  border-color: rgba(244, 201, 93, 0.35);
+}
+.online-secret { min-height: 360rpx; padding: 48rpx 24rpx 40rpx; }
+.secret-label { color: #8d94b2; font-size: 24rpx; }
+.secret-value {
+  max-width: 100%;
+  margin-top: 22rpx;
+  color: #f4c95d;
+  font-size: 72rpx;
+  font-weight: 900;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+  text-align: center;
+  word-break: break-all;
+}
+.online-secret .word-short { font-size: 112rpx; }
+.online-secret .word-medium { font-size: 84rpx; }
+.online-secret .word-long { font-size: 64rpx; }
+.online-secret .word-phrase { font-size: 46rpx; }
+.online-secret .word-extra-long { font-size: 34rpx; }
+.secret-warning { margin-top: 22rpx; color: #6f7695; font-size: 22rpx; }
+.companion-delivered { margin-top: 18rpx; color: #45d68a; font-size: 64rpx; font-weight: 900; }
+.table-secret { padding: 24rpx 22rpx 22rpx; overflow: hidden; }
+.secret-columns { display: flex; flex: 1 1 auto; width: 100%; min-height: 430rpx; height: auto; }
+.secret-column { position: relative; flex: 1; min-width: 0; overflow: hidden; }
+.secret-column-left { border-right: 1rpx solid rgba(244, 201, 93, 0.2); }
+.secret-facing { position: absolute; top: 50%; left: 50%; display: flex; align-items: center; justify-content: center; flex-direction: column; box-sizing: border-box; width: 360rpx; height: 210rpx; padding: 12rpx 16rpx; overflow: hidden; border: 1rpx solid rgba(244, 201, 93, 0.22); border-radius: 22rpx; background: rgba(244, 201, 93, 0.035); }
+.secret-facing-left { transform: translate(-50%, -50%) rotate(90deg); }
+.secret-facing-right { transform: translate(-50%, -50%) rotate(-90deg); }
+.secret-facing .secret-label { font-size: 20rpx; letter-spacing: 2rpx; }
+.secret-facing .secret-value { max-width: 328rpx; margin-top: 10rpx; line-height: 1.08; text-align: center; white-space: normal; overflow-wrap: anywhere; }
+.secret-facing .word-short { font-size: 70rpx; }
+.secret-facing .word-medium { font-size: 56rpx; }
+.secret-facing .word-long { font-size: 44rpx; }
+.secret-facing .word-phrase { font-size: 34rpx; }
+.secret-facing .word-extra-long { font-size: 28rpx; }
+.table-secret > .secret-warning { margin-top: 6rpx; }
+.night-button { width: 100%; margin-top: auto; }
+.night-button.skip-button { color: #dfe2f4; border: 1rpx solid rgba(255, 255, 255, 0.14); background: #252b4d; box-shadow: none; }
+
+@media (max-height: 700px) {
+  .night-sky { width: 230rpx; height: 166rpx; margin-top: 8rpx; transform: scale(0.78); transform-origin: center top; }
+  .step-count { margin-top: -26rpx; }
+  .actor { margin-top: 18rpx; }
+  .night-title { font-size: 46rpx; }
+  .night-tip { margin-top: 14rpx; font-size: 23rpx; }
+  .secret-word { min-height: 280rpx; margin-top: 22rpx; }
+  .online-secret { min-height: 280rpx; padding: 34rpx 20rpx 28rpx; }
+  .secret-value { font-size: 64rpx; }
+  .online-secret .word-short { font-size: 100rpx; }
+  .online-secret .word-medium { font-size: 74rpx; }
+  .online-secret .word-long { font-size: 56rpx; }
+  .online-secret .word-phrase { font-size: 40rpx; }
+  .online-secret .word-extra-long { font-size: 30rpx; }
+  .table-secret { padding: 16rpx 18rpx 14rpx; }
+  .secret-columns { min-height: 340rpx; }
+  .secret-facing { width: 300rpx; height: 180rpx; border-radius: 18rpx; }
+  .secret-facing .secret-value { max-width: 272rpx; margin-top: 7rpx; }
+  .secret-facing .word-short { font-size: 60rpx; }
+  .secret-facing .word-medium { font-size: 50rpx; }
+  .secret-facing .word-long { font-size: 39rpx; }
+  .secret-facing .word-phrase { font-size: 31rpx; }
+  .secret-facing .word-extra-long { font-size: 26rpx; }
+  .table-secret > .secret-warning { margin-top: 4rpx; font-size: 20rpx; }
+}

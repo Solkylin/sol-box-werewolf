@@ -1,0 +1,11 @@
+.rule-card { display: flex; align-items: flex-start; margin-top: 20rpx; }
+.rule-card:first-of-type { margin-top: 30rpx; }
+.rule-number { display: flex; align-items: center; justify-content: center; flex: none; width: 56rpx; height: 56rpx; color: #f4c95d; border-radius: 18rpx; background: rgba(244, 201, 93, 0.1); font-size: 27rpx; font-weight: 900; }
+.rule-copy { margin-left: 22rpx; }
+.rule-title { font-size: 28rpx; font-weight: 800; }
+.rule-text { margin-top: 10rpx; color: #939ab8; font-size: 25rpx; line-height: 1.65; }
+.role-guide { margin-top: 28rpx; }
+.guide-title { margin-bottom: 12rpx; font-size: 30rpx; font-weight: 800; }
+.guide-row { display: grid; grid-template-columns: 110rpx 1fr; gap: 14rpx; padding: 18rpx 0; color: #939ab8; border-top: 1rpx solid rgba(255, 255, 255, 0.06); font-size: 25rpx; line-height: 1.55; }
+.guide-role { font-weight: 800; }
+.guide-role.seer { color: #58a6ff; } .guide-role.wolf { color: #ff506c; } .guide-role.villager { color: #f4c95d; }

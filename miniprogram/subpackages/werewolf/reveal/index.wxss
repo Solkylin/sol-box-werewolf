@@ -1,0 +1,36 @@
+.reveal-page { display: flex; flex-direction: column; }
+.progress-row { display: flex; align-items: center; justify-content: space-between; }
+.progress-text { color: #f4c95d; font-size: 26rpx; font-weight: 700; }
+.progress-track { height: 8rpx; margin-top: 20rpx; overflow: hidden; border-radius: 4rpx; background: rgba(255, 255, 255, 0.08); }
+.progress-fill { height: 100%; border-radius: 4rpx; background: linear-gradient(90deg, #ee3f63, #f4c95d); }
+.privacy-card, .role-card { position: relative; display: flex; align-items: center; flex-direction: column; justify-content: center; flex: 1; margin-top: 32rpx; text-align: center; }
+.seat-number { display: flex; align-items: center; justify-content: center; width: 126rpx; height: 126rpx; color: #f4c95d; border: 2rpx solid rgba(244, 201, 93, 0.35); border-radius: 50%; background: rgba(244, 201, 93, 0.08); font-size: 64rpx; font-weight: 800; }
+.privacy-title { margin-top: 34rpx; color: #9299b8; font-size: 26rpx; }
+.player-name { margin-top: 8rpx; font-size: 46rpx; font-weight: 800; }
+.mayor-chip { margin-top: 20rpx; padding: 12rpx 22rpx; color: #f4c95d; border-radius: 30rpx; background: rgba(244, 201, 93, 0.1); font-size: 24rpx; }
+.privacy-tip { margin-top: 38rpx; color: #777f9f; font-size: 23rpx; }
+.reveal-button, .confirm-button { align-self: stretch; width: auto; margin-top: 34rpx; }
+.confirm-button { min-height: 88rpx; padding-right: 36rpx; padding-left: 36rpx; }
+.role-card { overflow: hidden; border-width: 2rpx; }
+.mayor-ribbon { position: absolute; top: 28rpx; right: -54rpx; width: 190rpx; padding: 10rpx 0; color: #332500; background: #f4c95d; font-size: 22rpx; font-weight: 800; transform: rotate(45deg); }
+.role-sketch { position: relative; width: 210rpx; height: 214rpx; }
+.sketch-head { position: absolute; top: 10rpx; left: 58rpx; width: 94rpx; height: 94rpx; border: 7rpx solid currentColor; border-radius: 50%; opacity: 0.85; }
+.sketch-body { position: absolute; bottom: 14rpx; left: 32rpx; width: 146rpx; height: 104rpx; border: 7rpx solid currentColor; border-bottom: 0; border-radius: 80rpx 80rpx 0 0; opacity: 0.55; }
+.sketch-symbol { position: absolute; top: 40rpx; left: 0; width: 100%; font-size: 48rpx; font-weight: 800; }
+.role-prefix { margin-top: 12rpx; color: #9299b8; font-size: 26rpx; }
+.role-name { margin-top: 8rpx; font-size: 72rpx; font-weight: 900; }
+.role-description { max-width: 520rpx; margin-top: 20rpx; color: #b6bcd5; font-size: 26rpx; line-height: 1.55; }
+
+@media (max-height: 700px) {
+  .privacy-card, .role-card { margin-top: 20rpx; }
+  .seat-number { width: 104rpx; height: 104rpx; font-size: 52rpx; }
+  .privacy-title { margin-top: 24rpx; }
+  .privacy-tip { margin-top: 24rpx; }
+  .reveal-button, .confirm-button { margin-top: 24rpx; }
+  .role-sketch { width: 172rpx; height: 170rpx; }
+  .sketch-head { left: 48rpx; width: 76rpx; height: 76rpx; }
+  .sketch-body { left: 26rpx; width: 120rpx; height: 82rpx; }
+  .sketch-symbol { top: 32rpx; font-size: 40rpx; }
+  .role-name { font-size: 60rpx; }
+  .role-description { margin-top: 14rpx; font-size: 24rpx; }
+}

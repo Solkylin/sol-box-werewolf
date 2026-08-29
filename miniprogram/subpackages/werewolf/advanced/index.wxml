@@ -1,0 +1,159 @@
+<view class="advanced-page page-shell safe-bottom">
+  <music-toggle />
+  <view class="eyebrow">ADVANCED OPTIONS</view>
+  <view class="page-title">{{isEnglish ? 'Advanced Settings' : '高级设置'}}</view>
+  <view class="page-subtitle">{{isEnglish ? 'These options are saved on this device and apply to future games.' : '这些选项会被保存，并应用到之后创建的每一局游戏。'}}</view>
+
+  <view class="setting-group section-card first-group">
+    <view class="setting-row">
+      <view class="setting-copy">
+        <view class="setting-title">{{isEnglish ? 'Automatic night flow' : '自动夜间流程'}}</view>
+        <view class="setting-desc">{{isEnglish ? 'Automatically guides the Seer and Werewolves through the secret-word steps.' : '启动后自动依次提示先知、狼人查看谜底，全程无需再触碰手机。'}}</view>
+      </view>
+      <switch color="#ee3f63" checked="{{settings.autoNightEnabled}}" data-key="autoNightEnabled" bindchange="toggleSetting" />
+    </view>
+    <view class="sub-setting {{settings.autoNightEnabled ? '' : 'is-disabled'}}">
+      <view>
+        <view class="sub-title">{{isEnglish ? 'Word reveal time' : '身份看词时间'}}</view>
+        <view class="setting-desc">{{isEnglish ? 'Time for the Seer and Werewolves to view the word; default 5 seconds.' : '先知、狼人睁眼查看谜底，默认 5 秒'}}</view>
+      </view>
+      <view class="advanced-stepper">
+        <view class="ui-button mini-step" hover-class="ui-button-hover" data-key="nightRevealSec" data-delta="-1" bindtap="adjustNightDuration">−</view>
+        <text class="step-seconds">{{settings.nightRevealSec}}s</text>
+        <view class="ui-button mini-step" hover-class="ui-button-hover" data-key="nightRevealSec" data-delta="1" bindtap="adjustNightDuration">＋</view>
+      </view>
+    </view>
+    <view class="sub-setting {{settings.autoNightEnabled ? '' : 'is-disabled'}}">
+      <view>
+        <view class="sub-title">{{isEnglish ? 'Close-eye transition' : '闭眼与过渡时间'}}</view>
+        <view class="setting-desc">{{isEnglish ? 'Time for closing eyes and changing roles; default 3 seconds.' : '闭眼、换身份和全员睁眼提示，默认 3 秒'}}</view>
+      </view>
+      <view class="advanced-stepper">
+        <view class="ui-button mini-step" hover-class="ui-button-hover" data-key="nightTransitionSec" data-delta="-1" bindtap="adjustNightDuration">−</view>
+        <text class="step-seconds">{{settings.nightTransitionSec}}s</text>
+        <view class="ui-button mini-step" hover-class="ui-button-hover" data-key="nightTransitionSec" data-delta="1" bindtap="adjustNightDuration">＋</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="setting-group section-card compact-group">
+    <view class="setting-row">
+      <view class="setting-copy">
+        <view class="setting-title">{{isEnglish ? 'Companion question log' : '伴侣屏提问记录'}}</view>
+        <view class="setting-desc">{{isEnglish ? 'The host sets this once when creating the room; every companion follows the room setting. Players queue numbered questions for the host to answer or return.' : '由创建房间的村长设置一次，所有客机自动跟随房间设置；玩家可排队提交编号问题，村长选择编号后回答或打回。'}}</view>
+      </view>
+      <switch color="#ee3f63" checked="{{settings.questionTrackingEnabled}}" data-key="questionTrackingEnabled" bindchange="toggleSetting" />
+    </view>
+  </view>
+
+  <view class="setting-group section-card">
+    <view class="setting-row">
+      <view class="setting-copy">
+        <view class="setting-title">{{isEnglish ? 'Voice guidance' : '引导语音'}}</view>
+        <view class="setting-desc">{{isEnglish ? 'Narrates night actions, Mayor answers and time warnings in the selected interface language.' : '播报夜间身份行动、村长回答和倒计时提醒，并自动跟随界面语言。'}}</view>
+      </view>
+      <switch color="#ee3f63" checked="{{settings.voiceEnabled}}" data-key="voiceEnabled" bindchange="toggleSetting" />
+    </view>
+    <view class="option-label">{{isEnglish ? 'Narrator' : '播报音色'}}</view>
+    <view class="voice-tone-options">
+      <view wx:for="{{voiceTones}}" wx:key="id" class="voice-tone {{settings.voiceTone === item.id ? 'selected' : ''}}" data-id="{{item.id}}" bindtap="selectVoiceTone">
+        <view class="voice-tone-name">{{item.displayLabel}}</view>
+        <view class="voice-tone-desc">{{item.displayDescription}}</view>
+      </view>
+    </view>
+    <view class="ui-button preview-button" hover-class="ui-button-hover" bindtap="previewVoice">{{isEnglish ? 'Preview Voice' : '试听语音'}}</view>
+  </view>
+
+  <view class="setting-group section-card">
+    <view class="setting-title">{{isEnglish ? 'Background music' : '背景音乐细节'}}</view>
+    <view class="setting-desc">{{isEnglish ? 'The corner button controls playback. Choose a fixed mood or your own track; narration automatically ducks the music.' : '开关位于每个页面角落。内置音乐只需选择曲风，也可以选择自己的音乐；语音播报时会自动压低音乐。'}}</view>
+
+    <view class="option-label">{{isEnglish ? 'Mood' : '氛围类型'}}</view>
+    <view class="type-options">
+      <view wx:for="{{bgmTypes}}" wx:key="id" class="type-option {{(browsingCustom ? item.id === 'custom' : settings.bgmType === item.id) ? 'selected' : ''}}" data-id="{{item.id}}" bindtap="selectBgmType">
+        <view class="type-name">{{item.displayLabel}}</view>
+        <view class="type-desc">{{item.displayDescription}}</view>
+      </view>
+    </view>
+
+    <block wx:if="{{!browsingCustom}}">
+      <view class="option-label">{{isEnglish ? 'Automatic A / B pairing' : '自动 A / B 配对'}}</view>
+      <view class="fixed-pair-card">
+        <view class="pair-stage">
+          <view class="pair-time">{{isEnglish ? 'Normal play' : '常规阶段'}}</view>
+          <view class="pair-track">{{fixedPair.normalLabel}}</view>
+        </view>
+        <view class="pair-arrow">→</view>
+        <view class="pair-stage finale">
+          <view class="pair-time">{{isEnglish ? 'Final 60s / judgement' : '最后 60 秒 / 终局指认'}}</view>
+          <view class="pair-track">{{fixedPair.finaleLabel}}</view>
+        </view>
+      </view>
+      <view class="pair-preview-actions">
+        <view class="ui-button preview-button pair-preview" hover-class="ui-button-hover" data-mode="normal" bindtap="previewMusic">{{isEnglish ? 'Preview A' : '试听常规 A'}}</view>
+        <view class="ui-button preview-button pair-preview finale-preview" hover-class="ui-button-hover" data-mode="finalMinute" bindtap="previewMusic">{{isEnglish ? 'Preview B' : '试听终局 B'}}</view>
+      </view>
+    </block>
+
+    <block wx:else>
+      <view class="option-label">{{isEnglish ? 'Track' : '选择曲目'}}</view>
+      <view class="track-options">
+        <view wx:for="{{trackOptions}}" wx:key="id" class="track-option {{settings.bgmTrack === item.id ? 'selected' : ''}}" data-id="{{item.id}}" bindtap="selectTrack">
+          <text class="track-note">♪</text><text>{{item.displayLabel}}</text>
+          <text wx:if="{{item.user}}" class="delete-track" data-id="{{item.id}}" catchtap="deleteUserMusic">×</text>
+        </view>
+      </view>
+      <view class="local-import-panel">
+      <view wx:if="{{!trackOptions.length}}" class="empty-track">{{isEnglish ? 'No local music yet. Send an audio file to a WeChat chat, then import it here.' : '还没有本地音乐。请先把音频发送到任意微信会话，再从这里导入。'}}</view>
+      <view class="ui-button import-button {{importing ? 'is-disabled' : ''}}" hover-class="ui-button-hover" bindtap="importUserMusic">{{importing ? (isEnglish ? 'Importing…' : '正在导入…') : (isEnglish ? '＋ Import Music' : '＋ 导入本地音乐')}}</view>
+      <view class="import-tip">{{isEnglish ? 'MP3 / M4A / AAC / WAV, up to 6 MB each; stored only on this device.' : '支持 MP3 / M4A / AAC / WAV，单首不超过 6 MB；文件只保存在当前设备。'}}</view>
+      </view>
+    </block>
+
+    <view class="option-label">{{isEnglish ? 'Volume' : '播放音量'}}</view>
+    <view class="volume-options">
+      <view wx:for="{{volumeOptions}}" wx:key="value" class="volume-option {{settings.bgmVolume === item.value ? 'selected' : ''}}" data-value="{{item.value}}" bindtap="selectVolume">{{item.displayLabel}}</view>
+    </view>
+    <view wx:if="{{browsingCustom && settings.bgmType === 'custom'}}" class="ui-button preview-button music-preview" hover-class="ui-button-hover" data-mode="normal" bindtap="previewMusic">{{isEnglish ? 'Preview for 12 seconds' : '试听当前曲目 12 秒'}}</view>
+
+    <view class="music-extra-row">
+      <view>
+        <view class="sub-title">{{isEnglish ? 'Final judgement pulse' : '终局指认节奏增强'}}</view>
+        <view class="setting-desc">{{isEnglish ? 'B begins for the final 60 seconds and both judgement stages. Enable this for a slight tempo boost during Werewolf counterattack and Werewolf voting only; volume stays at your selected level.' : 'B 曲会在最后 60 秒、狼人反杀和投票狼人阶段播放；开启后仅在反杀与投票阶段轻微加快节奏，音量始终保持你的设置值。'}}</view>
+      </view>
+      <switch color="#ee3f63" checked="{{settings.dynamicBgmEnabled}}" data-key="dynamicBgmEnabled" bindchange="toggleSetting" />
+    </view>
+  </view>
+
+  <view class="setting-group section-card compact-group">
+    <view class="setting-row">
+      <view class="setting-copy">
+        <view class="setting-title">{{isEnglish ? 'Result sound effects' : '结算彩蛋音效'}}</view>
+        <view class="setting-desc">{{isEnglish ? 'Plays short effects when the word is guessed, time expires or a team wins.' : '猜中、阵营获胜或超时时播放短音效；可用自备音频覆盖本地槽位。'}}</view>
+      </view>
+      <switch color="#ee3f63" checked="{{settings.easterEggEnabled}}" data-key="easterEggEnabled" bindchange="toggleSetting" />
+    </view>
+  </view>
+
+  <view class="setting-group section-card compact-group">
+    <view class="setting-row">
+      <view class="setting-copy">
+        <view class="setting-title">{{isEnglish ? 'Haptic feedback' : '触感反馈'}}</view>
+        <view class="setting-desc">{{isEnglish ? 'A light vibration when the Mayor answers.' : '村长点击回答时提供轻微震动。'}}</view>
+      </view>
+      <switch color="#ee3f63" checked="{{settings.hapticsEnabled}}" data-key="hapticsEnabled" bindchange="toggleSetting" />
+    </view>
+  </view>
+
+  <view class="setting-group section-card compact-group">
+    <view class="setting-row">
+      <view class="setting-copy">
+        <view class="setting-title">{{isEnglish ? 'Keep screen awake' : '游戏中保持亮屏'}}</view>
+        <view class="setting-desc">{{isEnglish ? 'Prevents the screen from sleeping during play.' : '防止夜间流程和讨论期间屏幕自动熄灭。'}}</view>
+      </view>
+      <switch color="#ee3f63" checked="{{settings.keepScreenOn}}" data-key="keepScreenOn" bindchange="toggleSetting" />
+    </view>
+  </view>
+
+  <view class="advanced-note">{{isEnglish ? 'The six fixed tracks and all voice styles work offline. Imported music stays on this device and is never uploaded to the cloud.' : '六首固定曲目与全部语音音色均可离线播放。用户导入的音乐只保存在当前设备，不会上传到云端。'}}</view>
+</view>

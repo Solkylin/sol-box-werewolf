@@ -1,0 +1,42 @@
+<view class="host-room page-shell safe-bottom">
+  <view class="game-page-actions"><music-toggle inline="{{true}}" /></view>
+  <view class="eyebrow">MAYOR ROOM · {{roomCode}}</view>
+  <view class="page-title">{{rolesStarted ? (isEnglish ? 'Roles delivered' : '身份已发放') : (isEnglish ? 'Invite every player' : '邀请所有玩家加入')}}</view>
+  <view class="page-subtitle">{{rolesStarted ? (isEnglish ? 'Players can view their private roles. You may begin the night at any time.' : '玩家现在可以在各自手机上查看身份；村长可在需要时直接进入夜间。') : (isEnglish ? 'Players scan the code below. Your phone remains the game controller.' : '玩家扫描下方房间码加入；本机始终作为村长控制端。')}}</view>
+
+  <view wx:if="{{!rolesStarted}}" class="room-code-card section-card">
+    <image wx:if="{{qrUrl}}" class="room-qr" src="{{qrUrl}}" mode="aspectFit" show-menu-by-longpress="{{true}}" binderror="handleQrImageError" />
+    <view wx:else class="qr-fallback"><view class="fallback-icon">⌗</view><view>{{isEnglish ? 'Share or enter the number below' : '二维码暂不可用，可分享页面或输入数字房间号'}}</view></view>
+    <view wx:if="{{!qrUrl}}" class="qr-retry {{qrRefreshing ? 'is-disabled' : ''}}" bindtap="retryQrCode">{{qrRefreshing ? (isEnglish ? 'Generating QR code...' : '正在生成二维码...') : (isEnglish ? 'Retry QR code' : '重试生成二维码')}}</view>
+    <view class="room-code" bindtap="copyRoomCode">{{roomCode}}</view>
+    <view class="code-tip">{{isEnglish ? 'Tap to copy · WeChat share is also supported' : '点击复制房间号 · 也可以直接转发给玩家'}}</view>
+    <button class="share-button" open-type="share">{{isEnglish ? 'Share invitation' : '转发房间邀请'}}</button>
+  </view>
+
+  <view class="player-panel section-card">
+    <view class="panel-head"><view class="panel-title">{{rolesStarted ? (isEnglish ? 'Role readiness' : '身份确认状态') : (isEnglish ? 'Seats' : '房间座位')}}</view><view class="join-count {{allJoined ? 'complete' : ''}}">{{rolesStarted ? roleConfirmedCount + ' / ' + joinedCount : joinedCount + ' / ' + playerCount}}</view></view>
+    <view class="seat-list">
+      <view wx:for="{{players}}" wx:key="id" class="room-seat {{item.joined ? 'joined' : ''}} {{item.isMayor ? 'mayor' : ''}}">
+        <view class="seat-number">{{item.seat}}</view>
+        <view class="seat-copy"><view class="seat-name">{{item.name}}</view><view class="seat-state">{{item.isMayor ? (isEnglish ? 'Mayor · This device · Ready' : '村长 · 本机 · 已确认') : (item.joined ? (rolesStarted ? (item.roleConfirmed ? (isEnglish ? 'Role confirmed' : '已确认身份') : (isEnglish ? 'Waiting for confirmation' : '等待确认身份')) : (isEnglish ? 'Joined' : '已入座')) : (isEnglish ? 'Waiting' : '等待加入'))}}</view></view>
+        <view class="seat-dot"></view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{rolesStarted}}" class="host-role section-card" bindtap="toggleHostRole">
+    <view class="host-role-label">{{isEnglish ? 'Your private role · tap to reveal / hide' : '村长的私人身份 · 点击查看／隐藏'}}</view>
+    <view wx:if="{{!hostRoleVisible}}" class="host-role-hidden">＊＊＊</view>
+    <block wx:else>
+      <view class="host-role-icon" style="color:{{hostRole.color}}">{{hostRole.icon}}</view>
+      <view class="host-role-name" style="color:{{hostRole.color}}">{{hostRole.name}}</view>
+      <view class="host-role-desc">{{hostRole.description}}</view>
+      <view wx:if="{{hostKnowsWord}}" class="host-secret-word"><text>{{isEnglish ? 'Secret word' : '本局谜底'}}</text><view>{{game.selectedWord}}</view></view>
+    </block>
+  </view>
+
+  <view wx:if="{{syncWarning}}" class="sync-warning">{{syncWarning}} · {{isEnglish ? 'Retrying automatically' : '正在自动重试'}}</view>
+  <view wx:if="{{!rolesStarted}}" class="ui-button primary-button room-action {{allJoined && !acting ? '' : 'is-disabled'}}" hover-class="ui-button-hover" bindtap="startRoleDeal">{{allJoined ? (isEnglish ? 'Deliver roles to all devices' : '向所有设备发放身份') : (isEnglish ? 'Waiting for ' + (playerCount - joinedCount) + ' player(s)' : '还需 ' + (playerCount - joinedCount) + ' 人加入')}}</view>
+  <view wx:else class="ui-button primary-button room-action {{acting ? 'is-disabled' : ''}}" hover-class="ui-button-hover" bindtap="startNight">{{isEnglish ? 'Begin night (readiness is optional)' : '进入夜间（身份确认不作阻塞条件）'}}</view>
+  <view class="close-room" bindtap="cancelRoom">{{isEnglish ? 'Close room and return' : '关闭房间并返回'}}</view>
+</view>

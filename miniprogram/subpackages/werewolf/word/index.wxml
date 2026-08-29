@@ -1,0 +1,27 @@
+<view class="page-shell safe-bottom {{isEnglish ? 'english-words' : ''}}">
+  <view class="game-page-actions"><game-exit /><music-toggle inline="{{true}}" /></view>
+  <view wx:if="{{!ready}}" class="handoff section-card">
+    <view class="crown">♛</view>
+    <view class="handoff-label">{{isEnglish ? 'Pass the phone to the Mayor' : '请把手机交给村长'}}</view>
+    <view class="handoff-name">{{mayor.name}}</view>
+    <view class="handoff-tip">{{isEnglish ? 'Other players must not see the next screen.' : '其他玩家不要观看接下来的屏幕'}}</view>
+    <view class="ui-button primary-button full-button" hover-class="ui-button-hover" bindtap="showCandidates">{{isEnglish ? 'I Am the Mayor — Choose Word' : '我是村长，开始选词'}}</view>
+  </view>
+
+  <block wx:else>
+    <view class="eyebrow">{{isEnglish ? 'SECRET WORD' : '秘密词语'}} · {{wordMetaText}}</view>
+    <view class="page-title">{{isEnglish ? 'Choose the Secret Word' : '选择本局谜底'}}</view>
+    <view class="page-subtitle">{{isEnglish ? 'The Mayor chooses and knows it; private night delivery is only for the Seer and Werewolves.' : '村长负责选择并知晓谜底；夜间仅向先知与狼人私密展示。'}}</view>
+
+    <view class="word-grid">
+      <view wx:for="{{candidates}}" wx:key="*this" class="word-card {{selectedWord === item ? 'selected' : ''}}" data-word="{{item}}" bindtap="selectWord">
+        {{item}}
+      </view>
+    </view>
+
+    <view class="word-actions">
+      <view class="ui-button ghost-button refresh-button" hover-class="ui-button-hover" bindtap="refreshCandidates">{{isEnglish ? 'Refresh' : '换一批'}}</view>
+      <view class="ui-button primary-button confirm-button {{creatingRoom ? 'is-disabled' : ''}}" hover-class="ui-button-hover" bindtap="confirmWord">{{creatingRoom ? (isEnglish ? 'Creating room…' : '正在创建房间…') : (game.mode === 'companion' ? (isEnglish ? 'Confirm and Create Room' : '确定谜底并创建房间') : (isEnglish ? 'Confirm Word' : '确定谜底'))}}</view>
+    </view>
+  </block>
+</view>

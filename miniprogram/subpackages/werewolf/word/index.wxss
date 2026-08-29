@@ -1,0 +1,22 @@
+.handoff { display: flex; align-items: center; flex-direction: column; justify-content: center; min-height: 68vh; margin-top: 24rpx; text-align: center; }
+.crown { color: #f4c95d; font-size: 100rpx; }
+.handoff-label { margin-top: 34rpx; color: #9299b8; font-size: 28rpx; }
+.handoff-name { margin-top: 12rpx; font-size: 54rpx; font-weight: 800; }
+.handoff-tip { margin-top: 44rpx; color: #777f9f; font-size: 24rpx; }
+.full-button { width: 100%; margin-top: 36rpx; }
+.word-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16rpx; margin-top: 34rpx; }
+.word-card { display: flex; align-items: center; justify-content: center; min-height: 118rpx; padding: 16rpx; color: #dfe2f4; border: 2rpx solid rgba(255, 255, 255, 0.09); border-radius: 22rpx; background: #1d2240; font-size: 30rpx; font-weight: 800; text-align: center; }
+.english-words .word-card { font-size: 25rpx; line-height: 1.28; overflow-wrap: break-word; }
+.word-card.selected { color: #ffffff; border-color: #ee3f63; background: rgba(238, 63, 99, 0.2); box-shadow: 0 12rpx 34rpx rgba(238, 63, 99, 0.18); }
+.word-actions { display: grid; grid-template-columns: 1fr 2fr; gap: 14rpx; margin-top: 26rpx; }
+.refresh-button, .confirm-button { width: 100%; }
+
+@media (max-height: 700px) {
+  .handoff { min-height: 58vh; }
+  .crown { font-size: 78rpx; }
+  .handoff-label { margin-top: 22rpx; }
+  .handoff-name { font-size: 46rpx; }
+  .handoff-tip { margin-top: 28rpx; }
+  .word-grid { gap: 12rpx; margin-top: 24rpx; }
+  .word-card { min-height: 94rpx; font-size: 27rpx; }
+}

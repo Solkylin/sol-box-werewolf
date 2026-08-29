@@ -1,0 +1,10 @@
+<view
+  class="music-toggle {{inline ? 'inline' : 'floating'}} {{enabled ? 'enabled' : ''}} {{busy ? 'busy' : ''}}"
+  role="button"
+  aria-label="{{enabled ? (isEnglish ? 'Turn music off' : '关闭背景音乐') : (isEnglish ? 'Turn music on' : '开启背景音乐')}}"
+  hover-class="music-toggle-hover"
+  bindtap="toggleMusic"
+>
+  <text class="music-icon">{{enabled ? '♫' : '♪'}}</text>
+  <view wx:if="{{enabled}}" class="sound-bars"><view></view><view></view><view></view></view>
+</view>

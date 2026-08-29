@@ -1,0 +1,61 @@
+<view class="night-page page-shell safe-bottom">
+  <view class="game-page-actions"><game-exit /><music-toggle inline="{{true}}" /></view>
+  <view class="night-sky">
+    <view class="night-moon"></view>
+    <view class="star star-one">✦</view>
+    <view class="star star-two">·</view>
+    <view class="star star-three">✧</view>
+  </view>
+
+  <view class="step-count">{{isEnglish ? 'Night guide' : '夜间指引'}} {{stepNumber}} / 6</view>
+  <view class="actor">{{stepData.actor}}</view>
+  <view class="night-title">{{stepData.title}}</view>
+  <view class="night-tip">{{stepData.tip}}</view>
+
+  <view wx:if="{{autoNightEnabled}}" class="auto-status {{autoRunning ? 'running' : ''}}">
+    <view class="auto-dot"></view>
+    <text wx:if="{{autoRunning}}">{{stepData.durationType === 'reveal' ? (isEnglish ? 'Role word reveal' : '身份看词') : (isEnglish ? 'Close-eye transition' : '闭眼与过渡')}} · {{isEnglish ? countdown + 's left' : '还剩 ' + countdown + ' 秒'}}</text>
+    <text wx:else>{{isEnglish ? 'Automatic mode is ready. No more screen interaction is needed after starting.' : '自动模式已开启，开始后无需继续操作手机'}}</text>
+  </view>
+
+  <view wx:if="{{showWord && singleDeviceMode}}" class="secret-word table-secret section-card">
+    <view class="secret-columns">
+      <view class="secret-column secret-column-left">
+        <view class="secret-facing secret-facing-left">
+          <view class="secret-label">{{isEnglish ? 'Secret word' : '本局谜底'}}</view>
+          <view class="secret-value {{secretWordSize}}">{{game.selectedWord}}</view>
+        </view>
+      </view>
+      <view class="secret-column secret-column-right">
+        <view class="secret-facing secret-facing-right">
+          <view class="secret-label">{{isEnglish ? 'Secret word' : '本局谜底'}}</view>
+          <view class="secret-value {{secretWordSize}}">{{game.selectedWord}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="secret-warning">{{isEnglish ? 'Dual-sided table view · hides automatically' : '围桌双向显示 · 倒计时结束自动隐藏'}}</view>
+  </view>
+
+  <view wx:elif="{{showWord && !companionMode}}" class="secret-word online-secret section-card">
+    <view class="secret-label">{{isEnglish ? 'Secret word' : '本局谜底'}}</view>
+    <view class="secret-value {{secretWordSize}}">{{game.selectedWord}}</view>
+    <view class="secret-warning">{{isEnglish ? 'It hides automatically, or you can skip now.' : '倒计时结束自动隐藏，也可以立即跳过'}}</view>
+  </view>
+
+  <view wx:elif="{{showWord && companionMode && hostCanViewCurrentWord}}" class="secret-word online-secret section-card">
+    <view class="secret-label">{{isEnglish ? 'Mayor’s private word' : '村长的私密谜底'}}</view>
+    <view class="secret-value {{secretWordSize}}">{{game.selectedWord}}</view>
+    <view class="secret-warning">{{isEnglish ? 'Only you should view this screen. Other active-role players receive it on their phones.' : '请只由村长本人查看；其他同身份玩家已在各自手机收到谜底。'}}</view>
+  </view>
+
+  <view wx:elif="{{showWord && companionMode}}" class="secret-word online-secret section-card">
+    <view class="secret-label">{{isEnglish ? 'Private delivery' : '私密信息已发送'}}</view>
+    <view class="companion-delivered">✓</view>
+    <view class="secret-warning">{{isEnglish ? 'The word is only visible on the active role’s companion screens.' : '谜底仅显示在当前应睁眼身份的玩家伴侣屏上。'}}</view>
+  </view>
+
+  <view class="ui-button primary-button night-button {{autoRunning ? 'skip-button' : ''}}" hover-class="ui-button-hover" bindtap="handleAction">
+    {{autoNightEnabled ? (autoRunning ? (isEnglish ? 'Skip this step · ' : '跳过本阶段 · ') + countdown + 's' : (isEnglish ? 'Start Automatic Night' : '开始自动夜间流程')) : (showWord ? (isEnglish ? 'Got It — Hide' : '记住了并隐藏') : stepData.action)}}
+  </view>
+  <view wx:if="{{companionMode || !autoNightEnabled}}" class="ui-button ghost-button night-skip-button {{autoRunning || transitioning ? 'is-disabled' : ''}}" hover-class="ui-button-hover" bindtap="skipNight">{{isEnglish ? 'Skip night · start guessing' : '跳过夜间流程 · 直接开始猜词'}}</view>
+</view>

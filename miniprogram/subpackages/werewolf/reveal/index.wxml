@@ -1,0 +1,32 @@
+<view class="reveal-page page-shell safe-bottom">
+  <view class="game-page-actions"><game-exit /><music-toggle inline="{{true}}" /></view>
+  <view class="progress-row">
+    <text class="eyebrow">{{isEnglish ? 'ROLE DEAL' : '身份发放'}}</text>
+    <text class="progress-text">{{progressText}}</text>
+  </view>
+  <view class="progress-track">
+    <view class="progress-fill" style="width: {{progressPercent}}%"></view>
+  </view>
+
+  <view wx:if="{{!revealed}}" class="privacy-card section-card">
+    <view class="seat-number">{{player.seat}}</view>
+    <view class="privacy-title">{{isEnglish ? 'Pass the phone to' : '请把手机交给'}}</view>
+    <view class="player-name">{{player.name}}</view>
+    <view wx:if="{{player.isMayor}}" class="mayor-chip">♛ {{isEnglish ? 'Mayor' : '本局村长'}}</view>
+    <view class="privacy-tip">{{isEnglish ? 'Make sure nobody else can see the screen.' : '确认周围没人偷看，再查看身份'}}</view>
+    <view class="ui-button primary-button reveal-button" hover-class="ui-button-hover" bindtap="revealRole">{{isEnglish ? 'View My Role' : '查看我的身份'}}</view>
+  </view>
+
+  <view wx:else class="role-card section-card" style="border-color: {{roleMeta.color}}66">
+    <view wx:if="{{player.isMayor}}" class="mayor-ribbon">{{isEnglish ? 'Mayor' : '村长'}}</view>
+    <view class="role-sketch" style="color: {{roleMeta.color}}">
+      <view class="sketch-head"></view>
+      <view class="sketch-body"></view>
+      <text class="sketch-symbol">{{roleMeta.icon}}</text>
+    </view>
+    <view class="role-prefix">{{isEnglish ? 'Your role is' : '你的身份是'}}</view>
+    <view class="role-name" style="color: {{roleMeta.color}}">{{roleMeta.name}}</view>
+    <view class="role-description">{{roleMeta.description}}</view>
+    <view class="ui-button secondary-button confirm-button" hover-class="ui-button-hover" bindtap="confirmRole">{{isEnglish ? 'Got It — Hide and Pass' : '记住了，隐藏并传递'}}</view>
+  </view>
+</view>

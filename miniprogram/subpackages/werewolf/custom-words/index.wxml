@@ -1,0 +1,68 @@
+<view class="custom-page page-shell safe-bottom">
+  <music-toggle />
+  <view class="eyebrow">LOCAL WORD LIBRARY</view>
+  <view class="page-title">{{isEnglish ? 'Custom Library' : '自建词库'}}</view>
+  <view class="page-subtitle">{{isEnglish ? 'Stored only on this device. Add words manually or load a TXT / CSV file from a WeChat conversation.' : '词条仅保存在本机。可以批量输入，也可以从微信会话导入 TXT / CSV 文件。'}}</view>
+
+  <view class="library-summary section-card">
+    <view><text class="summary-count">{{totalCount}}</text><text class="summary-unit">{{isEnglish ? ' saved' : ' 个词'}}</text></view>
+    <view class="summary-remaining">{{isEnglish ? remainingCount + ' slots left' : '还可添加 ' + remainingCount + ' 个'}}</view>
+  </view>
+
+  <view class="editor section-card">
+    <view class="section-title">{{isEnglish ? '1. Choose word language' : '1. 选择本批词条语言'}}</view>
+    <view class="language-options">
+      <view class="language-option {{selectedLanguage === 'zh' ? 'selected' : ''}}" data-id="zh" bindtap="selectWordLanguage">中文</view>
+      <view class="language-option {{selectedLanguage === 'en' ? 'selected' : ''}}" data-id="en" bindtap="selectWordLanguage">English</view>
+    </view>
+
+    <view class="section-title category-title">{{isEnglish ? '2. Choose a category' : '2. 选择本批词条分类'}}</view>
+    <view class="category-grid">
+      <view wx:for="{{categories}}" wx:key="id" class="category-option {{selectedCategory === item.id ? 'selected' : ''}}" data-id="{{item.id}}" bindtap="selectCategory">{{item.displayName}}</view>
+    </view>
+
+    <view class="section-title input-title">{{isEnglish ? '3. Enter one or more words' : '3. 输入一个或多个词语'}}</view>
+    <textarea class="word-input" value="{{inputText}}" maxlength="12000" auto-height="{{false}}" bindinput="updateInput" placeholder="{{inputPlaceholder}}" />
+    <view class="input-tip">{{isEnglish ? 'Up to ' + maxWordLength + ' characters each; duplicates are ignored.' : '单个词最多 ' + maxWordLength + ' 个字符，重复词会自动忽略。'}}</view>
+    <view class="editor-actions">
+      <view class="ui-button import-button {{importing ? 'is-disabled' : ''}}" hover-class="ui-button-hover" bindtap="importWords">{{importing ? (isEnglish ? 'Loading…' : '读取中…') : (isEnglish ? 'Import TXT / CSV' : '导入 TXT / CSV')}}</view>
+      <view class="ui-button add-button" hover-class="ui-button-hover" bindtap="addWords">{{isEnglish ? 'Add to Library' : '添加到词库'}}</view>
+    </view>
+    <view class="format-help" bindtap="showFormatHelp">{{isEnglish ? 'File format and import instructions' : '查看文件格式与导入说明'}} ›</view>
+  </view>
+
+  <view class="library-head">
+    <view>
+      <view class="section-title">{{isEnglish ? 'Saved words' : '已保存词条'}}</view>
+      <view class="list-tip">{{isEnglish ? 'Tap a category tag to change it.' : '点击分类标签可修改分类。'}}</view>
+    </view>
+    <view class="clear-button" bindtap="clearAll">{{isEnglish ? 'Clear all' : '清空全部'}}</view>
+  </view>
+
+  <scroll-view class="filter-scroll" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
+    <view class="filter-row language-filter-row">
+      <view class="filter-chip {{filterLanguage === 'all' ? 'selected' : ''}}" data-id="all" bindtap="selectLanguageFilter">{{isEnglish ? 'All languages' : '全部语言'}}</view>
+      <view class="filter-chip {{filterLanguage === 'zh' ? 'selected' : ''}}" data-id="zh" bindtap="selectLanguageFilter">中文</view>
+      <view class="filter-chip {{filterLanguage === 'en' ? 'selected' : ''}}" data-id="en" bindtap="selectLanguageFilter">English</view>
+    </view>
+    <view class="filter-row">
+      <view class="filter-chip {{filterCategory === 'all' ? 'selected' : ''}}" data-id="all" bindtap="selectFilter">{{isEnglish ? 'All' : '全部'}} {{totalCount}}</view>
+      <view wx:for="{{categories}}" wx:key="id" class="filter-chip {{filterCategory === item.id ? 'selected' : ''}}" data-id="{{item.id}}" bindtap="selectFilter">{{item.displayName}}</view>
+    </view>
+  </scroll-view>
+
+  <view wx:if="{{visibleWords.length}}" class="word-list">
+    <view wx:for="{{visibleWords}}" wx:key="id" class="word-row section-card">
+      <view class="word-name">{{item.word}}</view>
+      <view class="word-tags">
+        <view class="word-language" data-id="{{item.id}}" catchtap="changeWordLanguage">{{item.languageName}}</view>
+        <view class="word-category" data-id="{{item.id}}" catchtap="changeCategory">{{item.categoryName}} ›</view>
+      </view>
+      <view class="delete-word" data-id="{{item.id}}" catchtap="deleteWord">×</view>
+    </view>
+  </view>
+  <view wx:else class="empty-library section-card">
+    <view class="empty-icon">＋</view>
+    <view>{{isEnglish ? 'No words in this category yet.' : '这个分类还没有词条。'}}</view>
+  </view>
+</view>

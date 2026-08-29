@@ -1,0 +1,64 @@
+<view class="home page-shell safe-bottom">
+  <view class="top-row" style="{{navigationStyle}}">
+    <view class="top-left-actions">
+      <view class="toolbox-button" aria-label="返回 Sol.Box" hover-class="ui-button-hover" bindtap="backToToolbox">‹</view>
+      <view class="language-pill" aria-label="{{isEnglish ? '切换为简体中文' : 'Switch to English'}}" hover-class="ui-button-hover" bindtap="toggleLanguage">{{isEnglish ? 'EN' : '简中'}}</view>
+    </view>
+    <view class="top-actions">
+      <music-toggle inline="{{true}}" />
+      <view class="ui-button settings-button" aria-label="{{isEnglish ? 'Settings' : '设置'}}" hover-class="ui-button-hover" bindtap="openSettings">⚙</view>
+      <view class="ui-button help-button" aria-label="{{isEnglish ? 'Help' : '帮助'}}" hover-class="ui-button-hover" bindtap="openRules">?</view>
+    </view>
+  </view>
+
+  <view class="brand">
+    <view class="brand-mark">
+      <view class="moon"></view>
+      <view class="word-line word-line-one"></view>
+      <view class="word-line word-line-two"></view>
+    </view>
+    <view class="brand-cn">人狼村之谜</view>
+    <view class="brand-en">MYSTERY OF WEREWOLF VILLAGE</view>
+    <view class="tagline">{{isEnglish ? 'Someone knows. Someone wants it hidden.' : '有人知道答案，有人不想让你猜中'}}</view>
+  </view>
+
+  <view class="mode-list">
+    <view class="mode-card active" bindtap="startSingleGame">
+      <view class="mode-icon">1</view>
+      <view class="mode-copy">
+        <view class="mode-title">{{isEnglish ? 'Single Device' : '单设备模式'}}</view>
+        <view class="mode-desc">{{isEnglish ? 'Pass one phone around. Fully playable offline.' : '一台手机轮流查看身份，离线即可游玩'}}</view>
+      </view>
+      <view class="mode-arrow">›</view>
+    </view>
+
+    <view class="mode-card companion-mode" bindtap="startOnlineGame">
+      <view class="mode-icon multi">4</view>
+      <view class="mode-copy">
+        <view class="mode-title">{{isEnglish ? 'Companion Multiplayer' : '多人伴侣模式'}}</view>
+        <view class="mode-desc">{{isEnglish ? 'The Mayor hosts; every player gets a private screen and vote.' : '村长主持全局，每位玩家独立查看身份并投票'}}</view>
+      </view>
+      <view class="mode-arrow companion-arrow">›</view>
+    </view>
+  </view>
+
+  <view wx:if="{{hasGame}}" class="saved-game-panel">
+    <view class="saved-game-copy">
+      <view class="saved-game-dot"></view>
+      <view>
+        <view class="saved-game-title">{{gameFinished ? (isEnglish ? 'Previous result' : '上局结果') : (isEnglish ? 'Game in progress' : '游戏进行中')}}</view>
+        <view class="saved-game-status">{{savedGameLabel}}</view>
+      </view>
+    </view>
+    <view class="saved-game-actions">
+      <view class="ui-button continue-button" hover-class="ui-button-hover" bindtap="continueGame">{{gameFinished ? (isEnglish ? 'View' : '查看') : (isEnglish ? 'Continue' : '继续本局')}}</view>
+      <view class="ui-button abandon-button" hover-class="ui-button-hover" bindtap="abandonGame">{{gameFinished ? (isEnglish ? 'Clear' : '清除') : (isEnglish ? 'Abandon' : '放弃')}}</view>
+    </view>
+  </view>
+
+  <view class="cloud-state {{cloudStatus}}" bindtap="checkCloud">
+    <view class="state-dot"></view>
+    <text>{{cloudStatusText}}</text>
+    <text class="state-action">{{isEnglish ? 'Check' : '检测'}}</text>
+  </view>
+</view>
