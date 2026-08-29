@@ -24,7 +24,7 @@
   <view wx:if="{{voteSettlement}}" class="vote-result-card section-card">
     <view class="list-title">{{isEnglish ? 'Final vote' : '最终投票'}}</view>
     <view wx:if="{{voteSettlement.round}}" class="vote-result-round">{{isEnglish ? 'Settled in round ' + voteSettlement.round : '第 ' + voteSettlement.round + ' 轮完成结算'}}</view>
-    <view class="vote-result-summary">{{isEnglish ? (voteSettlement.submittedVoterIds || []).length + ' submitted · ' + ((voteSettlement.abstainedVoterIds || []).length || 0) + ' abstained' : '已投 ' + (voteSettlement.submittedVoterIds || []).length + ' 票 · 弃权 ' + ((voteSettlement.abstainedVoterIds || []).length || 0) + ' 人'}}</view>
+    <view class="vote-result-summary">{{isEnglish ? voteSubmittedCount + ' submitted · ' + voteAbstentionCount + ' abstained' : '已投 ' + voteSubmittedCount + ' 票 · 弃权 ' + voteAbstentionCount + ' 人'}}</view>
     <view wx:if="{{voteSettlement.tiedTargetIds && voteSettlement.tiedTargetIds.length > 1}}" class="vote-result-note">{{isEnglish ? 'The highest vote was tied; no player was selected.' : '最高票并列，本局不指认具体玩家。'}}</view>
     <view wx:else-if="{{voteSettlement.finalizeReason === 'timeout'}}" class="vote-result-note">{{isEnglish ? 'The timer ended; missing votes counted as abstentions.' : '计时结束，未投票自动记为弃权。'}}</view>
     <view wx:else class="vote-result-note">{{isEnglish ? 'Settled by the Mayor.' : '由村长确认结束投票。'}}</view>

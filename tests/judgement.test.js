@@ -279,4 +279,43 @@ test("judgement polling follows a cloud result after the confirmation response i
   assert.equal(events.redirects[0].url, "/subpackages/werewolf/result/index");
 });
 
+test("settlement abstention count is precomputed for WXML compatibility", async () => {
+  const state = {
+    phase: "wolfHunt",
+    revision: 4,
+    serverNow: 1000,
+    voteSummary: { total: 2, expected: 3, counts: { a: 2 } },
+    candidates: [{ id: "a", seat: 1, name: "A" }],
+    voteSettlement: { abstainedVoterIds: ["b"] },
+    voteRound: 1,
+    revoteCandidateIds: [],
+    voteHistory: [],
+    revoteRequired: false,
+    questionTrackingEnabled: false,
+  };
+  const game = {
+    mode: "companion",
+    phase: "wolfHunt",
+    roomCode: "123456",
+    roomClockOffsetMs: 0,
+    players: [{ id: "a", seat: 1, name: "A", role: ROLE.VILLAGER }],
+  };
+  const { page } = loadJudgementPage({
+    game,
+    isCompanionGame: () => true,
+    getRoomState: () => Promise.resolve(state),
+  });
+  const context = createPageContext(page);
+  context.data.game = game;
+  await page.refreshCompanionVotes.call(context);
+  assert.equal(context.data.voteAbstentionCount, 1);
+});
+
+test("werewolf result summary avoids post-parenthesis WXML property access", () => {
+  const template = fs.readFileSync("miniprogram/subpackages/werewolf/result/index.wxml", "utf8");
+  assert.match(template, /voteSubmittedCount/);
+  assert.match(template, /voteAbstentionCount/);
+  assert.doesNotMatch(template, /\)\s*\.\s*(length|[A-Za-z_])/);
+});
+
 

@@ -71,6 +71,10 @@ function buildPlayers(game, english, awards = {}) {
   }));
 }
 
+function voteCountForSettlement(settlement, field) {
+  return settlement && Array.isArray(settlement[field]) ? settlement[field].length : 0;
+}
+
 Page({
   data: {
     game: null,
@@ -90,6 +94,8 @@ Page({
     pendingAwardPlayerId: "",
     awards: {},
     voteSettlement: null,
+    voteSubmittedCount: 0,
+    voteAbstentionCount: 0,
     voteHistory: [],
     isEnglish: false,
   },
@@ -124,6 +130,8 @@ Page({
       wordRating: game.wordRating || "",
       awards,
       voteSettlement: game.voteSettlement || null,
+      voteSubmittedCount: voteCountForSettlement(game.voteSettlement, "submittedVoterIds"),
+      voteAbstentionCount: voteCountForSettlement(game.voteSettlement, "abstainedVoterIds"),
       voteHistory: Array.isArray(game.voteHistory) ? game.voteHistory : [],
       activeAwardLabel: localizedAwards[0].label,
       activeAwardPlayerId,

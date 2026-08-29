@@ -11,7 +11,7 @@
     <text>{{isEnglish ? voteTotal + ' / ' + voteExpected + ' votes received' : '已收到 ' + voteTotal + ' / ' + voteExpected + ' 票'}}</text>
     <text wx:if="{{voteRound > 1}}" class="vote-round-label">{{isEnglish ? 'Revote round ' + voteRound : '第 ' + voteRound + ' 轮重新指认'}}</text>
     <text wx:if="{{voteSyncText}}" class="vote-sync-warning">{{voteSyncText}}</text>
-    <text wx:if="{{voteSettlement}}" class="vote-settled-label">{{isEnglish ? 'Settled · ' + ((voteSettlement.abstainedVoterIds || []).length || 0) + ' abstention(s)' : '已结算 · 弃权 ' + ((voteSettlement.abstainedVoterIds || []).length || 0) + ' 人'}}</text>
+    <text wx:if="{{voteSettlement}}" class="vote-settled-label">{{isEnglish ? 'Settled · ' + voteAbstentionCount + ' abstention(s)' : '已结算 · 弃权 ' + voteAbstentionCount + ' 人'}}</text>
   </view>
 
   <view wx:if="{{companionMode && voteRound > 1}}" class="revote-banner section-card">

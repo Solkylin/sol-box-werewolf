@@ -44,6 +44,12 @@ function questionStatForDisplay(stat, english) {
   };
 }
 
+function abstentionCountForSettlement(settlement) {
+  return settlement && Array.isArray(settlement.abstainedVoterIds)
+    ? settlement.abstainedVoterIds.length
+    : 0;
+}
+
 Page({
   data: {
     game: null,
@@ -67,6 +73,7 @@ Page({
     questionStatsByPlayer: {},
     selectedQuestionStat: null,
     voteSettlement: null,
+    voteAbstentionCount: 0,
     finalizingVote: false,
     voteRound: 1,
     revoteCandidateIds: [],
@@ -206,6 +213,7 @@ Page({
           ? questionStatForDisplay(questionStatsByPlayer[this.data.selectedId], this.data.isEnglish)
           : null,
         voteSettlement: state.voteSettlement || null,
+        voteAbstentionCount: abstentionCountForSettlement(state.voteSettlement),
         voteRound,
         revoteCandidateIds,
         voteHistory,
