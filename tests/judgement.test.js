@@ -315,7 +315,7 @@ test("werewolf result summary avoids post-parenthesis WXML property access", () 
   const template = fs.readFileSync("miniprogram/subpackages/werewolf/result/index.wxml", "utf8");
   assert.match(template, /voteSubmittedCount/);
   assert.match(template, /voteAbstentionCount/);
+  assert.doesNotMatch(template, /wx:else-if/);
   assert.doesNotMatch(template, /\)\s*\.\s*(length|[A-Za-z_])/);
 });
-
 
